@@ -2,7 +2,7 @@ import Section from "@/components/ui/Section";
 import MusicPlayer from "@/components/ui/MusicPlayer";
 import { tracks } from "@/data/tracks";
 import { sets } from "@/data/sets";
-
+import Divider from "@/components/layout/Divider";
 export const metadata = {
 	title: "Música - Make It Funny",
 	description: "Escucha los últimos sets y producciones de Make It Funny",
@@ -17,14 +17,17 @@ export default function MusicPage() {
 						.reverse()
 						.slice(0, 3)
 						.map((track, index) => (
-							<MusicPlayer
-								key={index}
-								showMoreLink={false}
-								track={{
-									title: track.title,
-									link: track.links.soundcloud,
-								}}
-							/>
+							<>
+								<MusicPlayer
+									key={index}
+									showMoreLink={false}
+									track={{
+										title: track.title,
+										link: track.links.soundcloud,
+									}}
+								/>
+								{index < tracks.length - 1 && <Divider />}
+							</>
 						))}
 				</Section>
 			)}
@@ -34,14 +37,17 @@ export default function MusicPage() {
 					.reverse()
 					.slice(0, 3)
 					.map((set, index) => (
-						<MusicPlayer
-							key={index}
-							showMoreLink={false}
-							track={{
-								title: set.title,
-								link: set.links.soundcloud,
-							}}
-						/>
+						<>
+							<MusicPlayer
+								key={index}
+								showMoreLink={false}
+								track={{
+									title: set.title,
+									link: set.links.soundcloud,
+								}}
+							/>
+							{index < sets.length - 1 && <Divider />}
+						</>
 					))}
 			</Section>
 		</div>
