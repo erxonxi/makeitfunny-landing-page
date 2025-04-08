@@ -1,0 +1,32 @@
+.section {
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+.altBg {
+  background-color: #1a1a1a;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  color: var(--color-orange);
+  margin-bottom: var(--spacing-lg);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+} 

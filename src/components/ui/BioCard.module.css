@@ -1,0 +1,21 @@
+.bioCard {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.bioCard p {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-light-grey);
+}
+
+.linkMore {
+  color: var(--color-orange);
+  font-weight: bold;
+  display: inline-block;
+  transition: color var(--transition-normal);
+}
+
+.linkMore:hover {
+  color: var(--color-dark-orange);
+  text-decoration: underline;
+} 

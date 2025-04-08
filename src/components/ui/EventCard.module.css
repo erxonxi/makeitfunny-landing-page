@@ -1,0 +1,40 @@
+.eventCard {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.eventDetails {
+  margin-bottom: var(--spacing-md);
+}
+
+.eventTitle {
+  color: var(--color-orange);
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.eventLocation {
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.eventDate {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.linkMore {
+  color: var(--color-orange);
+  font-weight: bold;
+  display: inline-block;
+  transition: color var(--transition-normal);
+  text-decoration: none;
+}
+
+.linkMore:hover {
+  color: var(--color-dark-orange);
+  text-decoration: underline;
+} 

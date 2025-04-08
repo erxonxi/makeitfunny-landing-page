@@ -1,0 +1,35 @@
+.footer {
+  background-color: var(--color-black);
+  color: var(--color-grey);
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid rgba(255, 140, 0, 0.2);
+  margin-top: var(--spacing-xl);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.socialLinks {
+  margin-bottom: var(--spacing-md);
+}
+
+.socialLinks a {
+  color: var(--color-grey);
+  margin: 0 var(--spacing-xs);
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: color var(--transition-normal);
+}
+
+.socialLinks a:hover {
+  color: var(--color-orange);
+}
+
+.footer p {
+  margin-top: var(--spacing-sm);
+  font-size: 0.9rem;
+} 

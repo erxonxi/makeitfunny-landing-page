@@ -1,0 +1,28 @@
+:root {
+  /* Colores */
+  --color-black: #0a0a0a;
+  --color-orange: #FF8C00;
+  --color-dark-orange: #cc7000;
+  --color-light-grey: #cccccc;
+  --color-grey: #888888;
+  --color-white: #ffffff;
+  
+  /* Fuentes */
+  --font-primary: 'Orbitron', sans-serif;
+  --font-secondary: 'Roboto', sans-serif;
+  
+  /* Espaciado */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Bordes */
+  --border-radius-sm: 5px;
+  --border-radius-md: 10px;
+  
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+} 

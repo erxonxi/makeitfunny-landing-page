@@ -1,0 +1,70 @@
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)), url('/images/bg.png') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--spacing-sm);
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.heroContent h1 {
+  font-family: var(--font-primary);
+  font-size: 3rem;
+  color: var(--color-white);
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.heroContent h2 {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.tagline {
+  font-size: 1.4rem;
+  color: var(--color-orange);
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-secondary);
+  font-weight: bold;
+}
+
+.ctaButton {
+  display: inline-block;
+  background-color: var(--color-orange);
+  color: var(--color-black);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-sm);
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: background-color var(--transition-normal), transform var(--transition-fast);
+}
+
+.ctaButton:hover {
+  background-color: var(--color-dark-orange);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    min-height: 80vh;
+    padding-top: 100px;
+  }
+
+  .heroContent h1 {
+    font-size: 2rem;
+  }
+  
+  .tagline {
+    font-size: 1rem;
+  }
+} 

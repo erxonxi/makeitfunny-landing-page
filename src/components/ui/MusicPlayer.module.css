@@ -1,0 +1,20 @@
+.musicPlayer {
+  max-width: 700px;
+  margin: 0 auto var(--spacing-md) auto;
+  padding: var(--spacing-sm);
+  border: 1px solid rgba(255, 140, 0, 0.3);
+  background-color: #111;
+}
+
+.linkMore {
+  color: var(--color-orange);
+  font-weight: bold;
+  display: inline-block;
+  margin-top: var(--spacing-sm);
+  transition: color var(--transition-normal);
+}
+
+.linkMore:hover {
+  color: var(--color-dark-orange);
+  text-decoration: underline;
+} 

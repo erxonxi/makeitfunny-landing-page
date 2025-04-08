@@ -1,0 +1,132 @@
+.header {
+  background-color: rgba(10, 10, 10, 0.8);
+  padding: var(--spacing-sm) 0;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.logo a {
+  color: var(--color-orange);
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: color var(--transition-normal);
+}
+
+.logo a:hover {
+  color: var(--color-dark-orange);
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.nav a {
+  color: var(--color-light-grey);
+  font-weight: bold;
+  padding: var(--spacing-xs) 0;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: var(--color-orange);
+  transition: width var(--transition-normal);
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+  left: 0;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--color-orange);
+}
+
+.menuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.menuButton span {
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-orange);
+  transition: all var(--transition-normal);
+}
+
+.menuButton.open span:first-child {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menuButton.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuButton.open span:last-child {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  .menuButton {
+    display: flex;
+  }
+  
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: var(--color-black);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    transition: right var(--transition-normal);
+    z-index: 5;
+  }
+  
+  .nav.open {
+    right: 0;
+  }
+  
+  .nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+  
+  .nav a {
+    font-size: 1.2rem;
+  }
+} 
