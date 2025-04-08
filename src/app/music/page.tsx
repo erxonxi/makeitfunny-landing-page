@@ -17,9 +17,8 @@ export default function MusicPage() {
 						.reverse()
 						.slice(0, 3)
 						.map((track, index) => (
-							<>
+							<div key={`track-${index}`}>
 								<MusicPlayer
-									key={index}
 									showMoreLink={false}
 									track={{
 										title: track.title,
@@ -27,7 +26,7 @@ export default function MusicPage() {
 									}}
 								/>
 								{index < tracks.length - 1 && <Divider />}
-							</>
+							</div>
 						))}
 				</Section>
 			)}
@@ -37,9 +36,8 @@ export default function MusicPage() {
 					.reverse()
 					.slice(0, 3)
 					.map((set, index) => (
-						<>
+						<div key={`set-${index}`}>
 							<MusicPlayer
-								key={index}
 								showMoreLink={false}
 								track={{
 									title: set.title,
@@ -47,7 +45,7 @@ export default function MusicPage() {
 								}}
 							/>
 							{index < sets.length - 1 && <Divider />}
-						</>
+						</div>
 					))}
 			</Section>
 		</div>

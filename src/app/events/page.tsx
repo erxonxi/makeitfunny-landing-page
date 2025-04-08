@@ -13,10 +13,10 @@ export default function EventsPage() {
 		<div className="container">
 			<Section title="Próximos Eventos">
 				{events.map((event, index) => (
-					<>
-						<EventCard key={event.title} event={event} showMoreLink={false} />
+					<div key={`event-${index}`}>
+						<EventCard event={event} showMoreLink={false} />
 						{index < events.length - 1 && <Divider />}
-					</>
+					</div>
 				))}
 			</Section>
 		</div>
