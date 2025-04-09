@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import styles from './BioCard.module.css';
+import Link from "next/link";
+import styles from "./BioCard.module.css";
 
 interface BioCardProps {
   content: string;
@@ -10,7 +10,7 @@ const BioCard = ({ content, showMoreLink = true }: BioCardProps) => {
   return (
     <div className={styles.bioCard}>
       <p>{content}</p>
-      
+
       {showMoreLink && (
         <Link href="/bio" className={styles.linkMore}>
           Leer más sobre mí &rarr;
@@ -20,4 +20,4 @@ const BioCard = ({ content, showMoreLink = true }: BioCardProps) => {
   );
 };
 
-export default BioCard; 
+export default BioCard;

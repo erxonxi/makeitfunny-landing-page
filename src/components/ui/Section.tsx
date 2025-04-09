@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import styles from './Section.module.css';
+import { ReactNode } from "react";
+import styles from "./Section.module.css";
 
 interface SectionProps {
   id?: string;
@@ -9,11 +9,17 @@ interface SectionProps {
   altBg?: boolean;
 }
 
-const Section = ({ id, title, children, className = '', altBg = false }: SectionProps) => {
+const Section = ({
+  id,
+  title,
+  children,
+  className = "",
+  altBg = false,
+}: SectionProps) => {
   return (
-    <section 
-      id={id} 
-      className={`${styles.section} ${altBg ? styles.altBg : ''} ${className}`}
+    <section
+      id={id}
+      className={`${styles.section} ${altBg ? styles.altBg : ""} ${className}`}
     >
       <div className={styles.container}>
         <h2 className={styles.title}>{title}</h2>
@@ -23,4 +29,4 @@ const Section = ({ id, title, children, className = '', altBg = false }: Section
   );
 };
 
-export default Section; 
+export default Section;

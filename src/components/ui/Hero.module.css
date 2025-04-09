@@ -1,6 +1,8 @@
 .hero {
   height: 100vh;
-  background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)), url('/images/bg.png') no-repeat center center/cover;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)),
+    url("/images/bg.png") no-repeat center center/cover;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -45,7 +47,9 @@
   font-weight: bold;
   font-size: 1rem;
   text-transform: uppercase;
-  transition: background-color var(--transition-normal), transform var(--transition-fast);
+  transition:
+    background-color var(--transition-normal),
+    transform var(--transition-fast);
 }
 
 .ctaButton:hover {
@@ -63,8 +67,8 @@
   .heroContent h1 {
     font-size: 2rem;
   }
-  
+
   .tagline {
     font-size: 1rem;
   }
-} 
+}
