@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./Footer.module.css";
 
 const Footer = () => {
@@ -5,30 +6,30 @@ const Footer = () => {
 		<footer className={styles.footer}>
 			<div className={styles.container}>
 				<div className={styles.socialLinks}>
-					<a
+					<Link
 						href="https://soundcloud.com/makeitfunny"
 						target="_blank"
 						rel="noopener noreferrer"
 						title="SoundCloud"
 					>
 						SC
-					</a>
-					<a
+					</Link>
+					<Link
 						href="https://www.instagram.com/make.it.funny_"
 						target="_blank"
 						rel="noopener noreferrer"
 						title="Instagram"
 					>
 						IG
-					</a>
-					<a
+					</Link>
+					<Link
 						href="https://www.youtube.com/@makeitfunnyy"
 						target="_blank"
 						rel="noopener noreferrer"
 						title="YouTube"
 					>
 						YT
-					</a>
+					</Link>
 				</div>
 				<p>
 					&copy; {new Date().getFullYear()} Make It Funny. Todos los derechos
