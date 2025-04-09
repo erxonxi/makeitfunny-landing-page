@@ -1,5 +1,10 @@
 import Link from "next/link";
 import styles from "./Footer.module.css";
+import {
+	IconBrandInstagram,
+	IconBrandSoundcloud,
+	IconBrandYoutube,
+} from "@tabler/icons-react";
 
 const Footer = () => {
 	return (
@@ -12,7 +17,7 @@ const Footer = () => {
 						rel="noopener noreferrer"
 						title="SoundCloud"
 					>
-						SC
+						<IconBrandSoundcloud />
 					</Link>
 					<Link
 						href="https://www.instagram.com/make.it.funny_"
@@ -20,7 +25,7 @@ const Footer = () => {
 						rel="noopener noreferrer"
 						title="Instagram"
 					>
-						IG
+						<IconBrandInstagram />
 					</Link>
 					<Link
 						href="https://www.youtube.com/@makeitfunnyy"
@@ -28,7 +33,7 @@ const Footer = () => {
 						rel="noopener noreferrer"
 						title="YouTube"
 					>
-						YT
+						<IconBrandYoutube />
 					</Link>
 				</div>
 				<p>
