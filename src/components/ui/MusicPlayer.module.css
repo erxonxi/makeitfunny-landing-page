@@ -38,6 +38,7 @@
   letter-spacing: 0.5px;
   position: relative;
   padding-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
 }
 
 .trackTitle:after {

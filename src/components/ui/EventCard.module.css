@@ -12,6 +12,7 @@
   font-weight: bold;
   font-size: 1.4rem;
   margin-bottom: var(--spacing-sm);
+  font-family: var(--font-primary);
 }
 
 .eventLocation {
