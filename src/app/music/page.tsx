@@ -36,6 +36,9 @@ export default async function MusicPage() {
 											track={{
 												title: track.title,
 												link: track.links.soundcloud,
+												platforms: {
+													youtube: track.links.youtube,
+												},
 											}}
 										/>
 										{index < tracks.slice(0, 3).length - 1 && <Divider />}
@@ -58,6 +61,9 @@ export default async function MusicPage() {
 											track={{
 												title: set.title,
 												link: set.links.soundcloud,
+												platforms: {
+													youtube: set.links.youtube,
+												},
 											}}
 										/>
 										{index < sets.slice(0, 3).length - 1 && <Divider />}
