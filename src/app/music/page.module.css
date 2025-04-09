@@ -1,6 +1,6 @@
 .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -17,6 +17,7 @@
 @media (min-width: 1200px) {
   .sectionsGrid {
     flex-direction: row;
+    max-width: 1200px;
   }
 
   .section {
