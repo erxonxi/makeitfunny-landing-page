@@ -1,6 +1,6 @@
 import { HttpCmsService } from "./http-cms.service";
 import { Meta } from "./metadata";
-import { Set } from "@/data/sets";
+import { Set } from "@/interfaces/sets";
 
 type SetApi = {
   id: number;

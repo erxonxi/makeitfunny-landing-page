@@ -1,9 +1,7 @@
-export type Track = {
+export type Set = {
   title: string;
   links: {
     soundcloud: string;
     youtube: string;
   };
 };
-
-export const tracks: Track[] = [];

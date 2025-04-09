@@ -1,4 +1,4 @@
-import { Event } from "@/data/events";
+import { Event } from "@/interfaces/events";
 import { HttpCmsService } from "./http-cms.service";
 import { Meta } from "./metadata";
 

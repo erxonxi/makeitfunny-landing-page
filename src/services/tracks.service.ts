@@ -1,4 +1,4 @@
-import { Track } from "@/data/tracks";
+import { Track } from "@/interfaces/tracks";
 import { HttpCmsService } from "./http-cms.service";
 import { Meta } from "./metadata";
 
