@@ -1,6 +1,6 @@
 export class HttpCmsService {
   public static readonly API_URL = process.env.NEXT_PUBLIC_CMS_API_URL;
-  public static readonly API_TOKEN = process.env.NEXT_PUBLIC_CMS_API_TOKEN;
+  public static readonly API_TOKEN = process.env.CMS_API_TOKEN;
 
   public static async get<T>(path: string): Promise<T> {
     const response = await fetch(`${this.API_URL}/api/${path}`, {
@@ -18,6 +18,7 @@ export class HttpCmsService {
       body: JSON.stringify(body),
       headers: {
         Authorization: `Bearer ${this.API_TOKEN}`,
+        "Content-Type": "application/json",
       },
     });
 
@@ -30,6 +31,7 @@ export class HttpCmsService {
       body: JSON.stringify(body),
       headers: {
         Authorization: `Bearer ${this.API_TOKEN}`,
+        "Content-Type": "application/json",
       },
     });
 
