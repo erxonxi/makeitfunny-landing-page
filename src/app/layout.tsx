@@ -4,31 +4,37 @@ import "../styles/globals.css";
 import Layout from "@/components/layout/Layout";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
+	display: "swap",
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
+	display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Make It Funny - DJ / Productor - Mentalcore, Acidcore, NeoRave",
-  description:
-    "Explorando los límites del Mentalcore, Acidcore y NeoRave con una filosofía clara: hagas lo que hagas, hazlo divertido.",
+	title: "Make It Funny - DJ / Productor - Mentalcore, Acidcore, NeoRave",
+	description:
+		"Explorando los límites del Mentalcore, Acidcore y NeoRave con una filosofía clara: hagas lo que hagas, hazlo divertido.",
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Layout>{children}</Layout>
-      </body>
-    </html>
-  );
+	return (
+		<html lang="es">
+			<head>
+				<link rel="preload" href="/images/bg.webp" as="image" />
+			</head>
+
+			<body className={`${geistSans.variable} ${geistMono.variable}`}>
+				<Layout>{children}</Layout>
+			</body>
+		</html>
+	);
 }
