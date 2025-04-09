@@ -1,0 +1,23 @@
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.sectionsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Media query para tablets y PC */
+@media (min-width: 768px) {
+  .sectionsGrid {
+    flex-direction: row;
+  }
+
+  .section {
+    flex: 1;
+  }
+} 
