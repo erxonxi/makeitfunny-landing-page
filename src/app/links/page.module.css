@@ -1,6 +1,6 @@
 .container {
   width: 100%;
-  max-width: 1600px;
+  max-width: 600px;
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -73,6 +73,19 @@
 .linkButton:hover {
   background-color: var(--color-dark-orange);
   transform: translateY(-3px);
+}
+
+.profileImage {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.icon {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.5);
+  border: 3px solid var(--color-orange);
 }
 
 @media (max-width: 768px) {

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Section from "@/components/ui/Section";
 import MusicPlayer from "@/components/ui/MusicPlayer";
 import EventCard from "@/components/ui/EventCard";
@@ -30,6 +31,15 @@ export default async function LinksPage() {
 	return (
 		<div className={styles.container}>
 			<Section title="Make It Funny" className={styles.linksSection}>
+				<div className={styles.profileImage}>
+					<Image
+						src="/images/icon.webp"
+						alt="Make It Funny"
+						width={150}
+						height={150}
+						className={styles.icon}
+					/>
+				</div>
 				<div className={styles.socialLinks}>
 					<Link
 						href="https://soundcloud.com/makeitfunny"
