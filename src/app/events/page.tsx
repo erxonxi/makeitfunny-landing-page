@@ -4,7 +4,7 @@ import Divider from "@/components/layout/Divider";
 import { EventsService } from "@/services/events.service";
 
 export const metadata = {
-	title: "Eventos - Make It Funny",
+	title: "Make It Funny | Eventos",
 	description: "Próximos eventos y fechas de Make It Funny",
 };
 

@@ -14,7 +14,7 @@ import {
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-	title: "Links - Make It Funny",
+	title: "Make It Funny | Links",
 	description: "Accede a todas las redes sociales y contenido de Make It Funny",
 };
 

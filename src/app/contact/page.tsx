@@ -1,6 +1,13 @@
+import { Metadata } from "next";
+
 import Section from "@/components/ui/Section";
 import ContactForm from "@/components/ui/ContactForm";
 import { ContactsService } from "@/services/contacts.service";
+
+export const metadata: Metadata = {
+	title: "Make It Funny | Contacto",
+	description: "Contacta con Make It Funny para cualquier pregunta o propuesta",
+};
 
 export default function Contact() {
 	async function onSubmit(formData: FormData) {

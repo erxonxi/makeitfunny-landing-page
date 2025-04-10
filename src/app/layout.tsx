@@ -16,7 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "Make It Funny - DJ / Productor - Mentalcore, Acidcore, NeoRave",
+	icons: {
+		icon: "/images/icon.webp",
+	},
+	title: "Make It Funny",
 	description:
 		"Explorando los límites del Mentalcore, Acidcore y NeoRave con una filosofía clara: hagas lo que hagas, hazlo divertido.",
 };
@@ -29,7 +32,10 @@ export default function RootLayout({
 	return (
 		<html lang="es">
 			<head>
+				<link rel="preload" href="/images/icon.webp" as="image" />
 				<link rel="preload" href="/images/bg.webp" as="image" />
+
+				<link rel="icon" href="/images/icon.webp" />
 			</head>
 
 			<body className={`${geistSans.variable} ${geistMono.variable}`}>

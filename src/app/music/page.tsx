@@ -6,7 +6,7 @@ import { TracksService } from "@/services/tracks.service";
 import styles from "./page.module.css";
 
 export const metadata = {
-	title: "Música - Make It Funny",
+	title: "Make It Funny | Música",
 	description: "Escucha los últimos sets y producciones de Make It Funny",
 };
 
