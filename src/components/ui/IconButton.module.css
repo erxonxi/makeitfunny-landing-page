@@ -44,3 +44,12 @@
 .iconButton:active {
   transform: translateY(-1px) scale(1.02);
 }
+
+/* Mobile improvements */
+@media (max-width: 767px) {
+  .iconButton {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+}
