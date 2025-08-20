@@ -37,8 +37,6 @@ export class TracksService extends HttpCmsService {
       `tracks?${params.toString()}`
     );
 
-    console.log(response.data[0].image);
-
     return response.data.map((track) => ({
       id: track.id,
       title: track.title,
