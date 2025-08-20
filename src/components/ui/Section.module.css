@@ -1,5 +1,5 @@
 .section {
-  padding: var(--spacing-) 0;
+  padding: var(--spacing-lg) 0;
   text-align: center;
 }
 

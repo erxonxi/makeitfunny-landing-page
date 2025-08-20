@@ -62,6 +62,7 @@ export default async function Home() {
           <MusicPlayer
             track={{
               title: lastTrack.title,
+              image: lastTrack.image,
               platforms: {
                 soundcloud: lastTrack.links.soundcloud,
                 youtube: lastTrack.links.youtube,

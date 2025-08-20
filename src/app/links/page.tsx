@@ -83,6 +83,7 @@ export default async function LinksPage() {
             <MusicPlayer
               track={{
                 title: latestTrack.title,
+                image: latestTrack.image,
                 platforms: {
                   youtube: latestTrack.links.youtube,
                   spotify: latestTrack.links.spotify,

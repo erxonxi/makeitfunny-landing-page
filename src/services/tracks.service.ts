@@ -5,6 +5,13 @@ import { Meta } from "./metadata";
 type TrackApi = {
   id: number;
   title: string;
+  image?: {
+    formats: {
+      medium: {
+        url: string;
+      };
+    };
+  };
   link_soundcloud: string;
   link_youtube?: string;
   link_spotify?: string;
@@ -24,14 +31,20 @@ export class TracksService extends HttpCmsService {
       "fields",
       "title,link_soundcloud,link_youtube,link_spotify,link_apple_music"
     );
+    params.set("populate", "image");
 
     const response = await this.get<TrackApiResponse>(
       `tracks?${params.toString()}`
     );
 
+    console.log(response.data[0].image);
+
     return response.data.map((track) => ({
       id: track.id,
       title: track.title,
+      image: track.image
+        ? `${process.env.NEXT_PUBLIC_CMS_API_URL}${track.image.formats.medium.url}`
+        : undefined,
       links: {
         soundcloud: track.link_soundcloud,
         youtube: track.link_youtube,

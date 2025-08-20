@@ -53,6 +53,7 @@ export default async function MusicPage() {
                       showMoreLink={false}
                       track={{
                         title: track.title,
+                        image: track.image,
                         platforms: {
                           soundcloud: track.links.soundcloud,
                           youtube: track.links.youtube,
