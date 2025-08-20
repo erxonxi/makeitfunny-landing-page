@@ -79,48 +79,7 @@
   font-weight: 500;
 }
 
-.preSaveButton {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--color-orange), var(--color-dark-orange));
-  color: #ffffff;
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: 8px;
-  font-weight: 800;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(255, 140, 0, 0.3);
-  border: 2px solid transparent;
-  position: relative;
-  overflow: hidden;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  letter-spacing: 0.5px;
-}
 
-.preSaveButton:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s ease;
-}
-
-.preSaveButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.4);
-  border-color: rgba(255, 140, 0, 0.5);
-}
-
-.preSaveButton:hover:before {
-  left: 100%;
-}
-
-.preSaveButton:active {
-  transform: translateY(0);
-}
 
 /* Responsive */
 @media (min-width: 768px) {

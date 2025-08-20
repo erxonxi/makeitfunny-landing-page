@@ -94,54 +94,7 @@
   align-items: center;
 }
 
-.platformButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-orange);
-  background: linear-gradient(145deg, rgba(255, 140, 0, 0.1), rgba(255, 80, 0, 0.05));
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 140, 0, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-  position: relative;
-  overflow: hidden;
-}
 
-.platformButton:hover {
-  color: #ffffff;
-  background: linear-gradient(145deg, var(--color-orange), var(--color-dark-orange));
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.4);
-  border-color: rgba(255, 140, 0, 0.6);
-}
-
-.platformButton:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.5s ease;
-}
-
-.platformButton:hover:before {
-  left: 100%;
-}
-
-.beatportIcon {
-  fill: var(--color-orange);
-  transition: fill var(--transition-normal);
-}
-
-.platformButton:hover .beatportIcon {
-  fill: var(--color-dark-orange);
-}
 
 .footerSection {
   padding: var(--spacing-md) var(--spacing-lg);
@@ -153,6 +106,7 @@
 
 .linkMore {
   color: var(--color-orange);
+  font-family: var(--font-primary);
   font-weight: 700;
   font-size: 0.95rem;
   display: inline-flex;
@@ -161,7 +115,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   position: relative;
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 8px;
   background: rgba(255, 140, 0, 0.05);
   border: 1px solid rgba(255, 140, 0, 0.2);

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Button from "./Button";
 import styles from "./PreSaveCard.module.css";
 import { PreSaveTrack } from "@/interfaces/pre-save-tracks";
 
@@ -31,14 +31,15 @@ const PreSaveCard = ({ preSave }: PreSaveCardProps) => {
           })}
         </p>
 
-        <Link
+        <Button
           href={preSave.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.preSaveButton}
+          variant="primary"
+          size="medium"
         >
           Hacer Pre-Save
-        </Link>
+        </Button>
       </div>
     </div>
   );
