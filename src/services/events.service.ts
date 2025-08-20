@@ -25,12 +25,14 @@ export class EventsService extends HttpCmsService {
       `events?${params.toString()}`
     );
 
-    return response.data.map((event) => ({
-      id: event.id,
-      title: event.title,
-      date: new Date(event.date),
-      location: event.location,
-      link: event.link,
-    }));
+    return response.data
+      .map((event) => ({
+        id: event.id,
+        title: event.title,
+        date: new Date(event.date),
+        location: event.location,
+        link: event.link,
+      }))
+      .filter((event) => event.date > new Date());
   }
 }

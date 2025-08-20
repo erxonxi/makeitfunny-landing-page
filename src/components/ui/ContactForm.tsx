@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "./Button";
 import styles from "./ContactForm.module.css";
 
 const ContactForm = ({
@@ -38,9 +39,13 @@ const ContactForm = ({
 				/>
 			</div>
 
-			<button type="submit" className={styles.button}>
+			<Button 
+				variant="primary" 
+				size="large"
+				className={styles.submitButton}
+			>
 				Enviar Mensaje
-			</button>
+			</Button>
 		</form>
 	);
 };

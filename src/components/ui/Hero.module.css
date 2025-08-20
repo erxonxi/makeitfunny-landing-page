@@ -1,5 +1,5 @@
 .hero {
-  height: 100vh;
+  height: 80vh;
   background:
     linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)),
     url("/images/bg.webp") no-repeat center center/cover;
@@ -63,22 +63,8 @@
 }
 
 .ctaButton {
-  display: inline-block;
-  background-color: var(--color-orange);
-  color: var(--color-black);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: var(--border-radius-sm);
-  font-weight: bold;
-  font-size: 1rem;
-  text-transform: uppercase;
-  transition:
-    background-color var(--transition-normal),
-    transform var(--transition-fast);
-}
-
-.ctaButton:hover {
-  background-color: var(--color-dark-orange);
-  transform: scale(1.05);
+  /* Estilos adicionales específicos para el Hero si necesarios */
+  margin-top: var(--spacing-sm);
 }
 
 @media (max-width: 768px) {
