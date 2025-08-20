@@ -23,7 +23,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: var(--spacing-xs) 0;
+    padding: var(--spacing-md) 0;
   }
 
   .title {
