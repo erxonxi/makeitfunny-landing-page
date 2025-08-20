@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Button from "./Button";
 import styles from "./PreSaveCard.module.css";
 import { PreSaveTrack } from "@/interfaces/pre-save-tracks";
@@ -11,11 +10,10 @@ const PreSaveCard = ({ preSave }: PreSaveCardProps) => {
   return (
     <div className={styles.preSaveCard}>
       <div className={styles.imageSection}>
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={preSave.image}
           alt={preSave.title}
-          width={200}
-          height={200}
           className={styles.coverImage}
         />
       </div>

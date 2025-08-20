@@ -90,3 +90,15 @@
   border-radius: 16px;
   min-height: 56px;
 }
+
+/* Mobile improvements */
+@media (max-width: 767px) {
+  .large {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.2rem;
+    min-height: 60px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}

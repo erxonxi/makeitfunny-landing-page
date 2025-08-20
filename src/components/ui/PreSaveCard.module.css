@@ -35,6 +35,9 @@
 }
 
 .coverImage {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s ease;
@@ -82,6 +85,36 @@
 
 
 /* Responsive */
+@media (max-width: 767px) {
+  .preSaveCard {
+    padding: var(--spacing-lg);
+    margin: var(--spacing-md) var(--spacing-sm);
+    max-width: none;
+  }
+  
+  .imageSection {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+  }
+  
+  .coverImage {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .trackTitle {
+    font-size: 1.8rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .releaseDate {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.4;
+  }
+}
+
 @media (min-width: 768px) {
   .preSaveCard {
     flex-direction: row;
