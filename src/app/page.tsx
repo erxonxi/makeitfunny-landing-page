@@ -62,8 +62,8 @@ export default async function Home() {
           <MusicPlayer
             track={{
               title: lastTrack.title,
-              link: lastTrack.links.soundcloud,
               platforms: {
+                soundcloud: lastTrack.links.soundcloud,
                 youtube: lastTrack.links.youtube,
                 spotify: lastTrack.links.spotify,
                 appleMusic: lastTrack.links.appleMusic,
@@ -82,8 +82,8 @@ export default async function Home() {
           <MusicPlayer
             track={{
               title: lastSet.title,
-              link: lastSet.links.soundcloud,
               platforms: {
+                soundcloud: lastSet.links.soundcloud,
                 youtube: lastSet.links.youtube,
               },
             }}

@@ -53,11 +53,10 @@ export default async function MusicPage() {
                       showMoreLink={false}
                       track={{
                         title: track.title,
-                        link: track.links.soundcloud,
                         platforms: {
+                          soundcloud: track.links.soundcloud,
                           youtube: track.links.youtube,
                           spotify: track.links.spotify,
-                          soundcloud: track.links.soundcloud,
                           appleMusic: track.links.appleMusic,
                         },
                       }}
@@ -81,8 +80,8 @@ export default async function MusicPage() {
                       showMoreLink={false}
                       track={{
                         title: set.title,
-                        link: set.links.soundcloud,
                         platforms: {
+                          soundcloud: set.links.soundcloud,
                           youtube: set.links.youtube,
                         },
                       }}

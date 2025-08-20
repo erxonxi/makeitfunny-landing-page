@@ -10,7 +10,6 @@ import styles from "./MusicPlayer.module.css";
 interface MusicPlayerProps {
   track: {
     title: string;
-    link: string;
     platforms?: {
       spotify?: string;
       youtube?: string;
@@ -30,14 +29,16 @@ const MusicPlayer = ({ track, showMoreLink = true }: MusicPlayerProps) => {
       </div>
 
       <div className={styles.playerWrapper}>
-        <iframe
-          width="100%"
-          height="166"
-          scrolling="no"
-          frameBorder="no"
-          allow="autoplay"
-          src={`https://w.soundcloud.com/player/?url=${track.link}&color=%23ff5500&inverse=false&auto_play=false&show_user=true`}
-        />
+        {track.platforms?.soundcloud && (
+          <iframe
+            width="100%"
+            height="20"
+            scrolling="no"
+            frameBorder="no"
+            allow="autoplay"
+            src={`https://w.soundcloud.com/player/?url=${track.platforms.soundcloud}&color=%23ff5500&inverse=false&auto_play=false&show_user=true`}
+          />
+        )}
       </div>
 
       {track.platforms && (

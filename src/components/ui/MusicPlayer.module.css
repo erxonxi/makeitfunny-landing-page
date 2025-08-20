@@ -1,14 +1,15 @@
 .musicPlayer {
   max-width: 700px;
   margin: 0 auto var(--spacing-md) auto;
-  padding: var(--spacing-md);
-  background: linear-gradient(145deg, #151515, #0a0a0a);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 140, 0, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 140, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 0;
+  background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 140, 0, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 140, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
 .musicPlayer:before {
@@ -16,75 +17,81 @@
   position: absolute;
   top: 0;
   left: 0;
-  height: 3px;
+  height: 4px;
   width: 100%;
-  background: linear-gradient(90deg, rgba(255, 140, 0, 0.8), rgba(255, 80, 0, 0.6));
+  background: linear-gradient(90deg, rgba(255, 140, 0, 1), rgba(255, 80, 0, 0.8), rgba(255, 200, 0, 0.6));
+  border-radius: 16px 16px 0 0;
+}
+
+.musicPlayer:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 140, 0, 0.2);
+  border-color: rgba(255, 140, 0, 0.5);
 }
 
 .headerSection {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-md) var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px 16px 0 0;
+  margin-top: 4px;
 }
 
 .trackTitle {
   color: var(--color-orange);
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   text-align: center;
-  font-weight: 700;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  letter-spacing: 0.5px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+  letter-spacing: 0.8px;
   position: relative;
-  padding-bottom: var(--spacing-xs);
   font-family: var(--font-primary);
+  background: linear-gradient(135deg, var(--color-orange), #ffb347);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
-.trackTitle:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 2px;
-  background: var(--color-orange);
-}
+
 
 .playerWrapper {
   position: relative;
-  margin: var(--spacing-md) 0;
-  border-radius: 8px;
+  margin: 0;
+  padding: var(--spacing-md);
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .platformsSection {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid rgba(255, 140, 0, 0.1);
 }
 
 .platformsLabel {
-  font-size: 0.9rem;
-  color: #999;
-  margin-bottom: var(--spacing-xs);
-  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-orange);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
 }
 
 .platformLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   justify-content: center;
-  margin: var(--spacing-xs) 0;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(20, 20, 20, 0.6);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 140, 0, 0.2);
-  width: 100%;
+  align-items: center;
 }
 
 .platformButton {
@@ -92,19 +99,39 @@
   align-items: center;
   justify-content: center;
   color: var(--color-orange);
-  background: rgba(30, 30, 30, 0.7);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  transition: all var(--transition-normal);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(145deg, rgba(255, 140, 0, 0.1), rgba(255, 80, 0, 0.05));
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
 }
 
 .platformButton:hover {
-  color:var(--color-dark-orange);
-  /* background: var(--color-orange); */
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  background: linear-gradient(145deg, var(--color-orange), var(--color-dark-orange));
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.4);
+  border-color: rgba(255, 140, 0, 0.6);
+}
+
+.platformButton:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.platformButton:hover:before {
+  left: 100%;
 }
 
 .beatportIcon {
@@ -117,38 +144,39 @@
 }
 
 .footerSection {
-  margin-top: var(--spacing-md);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid rgba(255, 140, 0, 0.15);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 140, 0, 0.1);
   text-align: center;
+  border-radius: 0 0 16px 16px;
 }
 
 .linkMore {
   color: var(--color-orange);
-  font-weight: bold;
-  display: inline-block;
-  transition: all var(--transition-normal);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   position: relative;
-  border-radius: 4px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 8px;
+  background: rgba(255, 140, 0, 0.05);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.linkMore:after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: var(--color-dark-orange);
-  transition: width 0.3s ease;
-}
+
 
 .linkMore:hover {
-  color: var(--color-dark-orange);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-orange), var(--color-dark-orange));
+  border-color: var(--color-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 140, 0, 0.3);
 }
 
-.linkMore:hover:after {
-  width: 80px;
-}
+
