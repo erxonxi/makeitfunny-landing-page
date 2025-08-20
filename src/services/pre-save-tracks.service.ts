@@ -41,8 +41,8 @@ export class PreSaveTracksService extends HttpCmsService {
       `pre-save-tracks?${params.toString()}`
     );
 
-    console.log(response.data[0].image.formats.medium.url);
-
-    return response.data.map(mapPreSaveTrack);
+    return response.data
+      .map(mapPreSaveTrack)
+      .filter((track) => track.releaseDate > new Date());
   }
 }
