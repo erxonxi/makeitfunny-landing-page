@@ -64,8 +64,8 @@
 
 .ctaButton {
   display: inline-block;
-  background-color: var(--color-orange);
-  color: var(--color-black);
+  background: linear-gradient(135deg, var(--color-orange), var(--color-dark-orange));
+  color: #ffffff;
   padding: var(--spacing-sm) var(--spacing-lg);
   border-radius: var(--border-radius-sm);
   font-weight: bold;
