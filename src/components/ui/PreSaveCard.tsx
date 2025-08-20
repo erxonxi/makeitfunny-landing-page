@@ -36,7 +36,7 @@ const PreSaveCard = ({ preSave }: PreSaveCardProps) => {
           variant="primary"
           size="medium"
         >
-          Hacer Pre-Save
+          Pre-Save
         </Button>
       </div>
     </div>
