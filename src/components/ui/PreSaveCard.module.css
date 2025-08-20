@@ -1,0 +1,148 @@
+.preSaveCard {
+  max-width: 700px;
+  margin: 0 auto var(--spacing-md) auto;
+  padding: var(--spacing-md);
+  background: linear-gradient(145deg, #151515, #0a0a0a);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 140, 0, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 140, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.preSaveCard:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(255, 140, 0, 0.8), rgba(255, 80, 0, 0.6));
+}
+
+.preSaveCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 140, 0, 0.25);
+}
+
+.imageSection {
+  margin-bottom: var(--spacing-md);
+}
+
+.coverImage {
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.preSaveCard:hover .coverImage {
+  transform: scale(1.02);
+}
+
+.contentSection {
+  width: 100%;
+}
+
+.trackTitle {
+  color: var(--color-orange);
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: var(--spacing-xs);
+  font-family: var(--font-primary);
+}
+
+.trackTitle:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: var(--color-orange);
+}
+
+.releaseDate {
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-lg) 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.preSaveButton {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-orange), var(--color-dark-orange));
+  color: var(--color-dark);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(255, 140, 0, 0.3);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.preSaveButton:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.preSaveButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 140, 0, 0.4);
+  border-color: rgba(255, 140, 0, 0.5);
+}
+
+.preSaveButton:hover:before {
+  left: 100%;
+}
+
+.preSaveButton:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .preSaveCard {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+  }
+  
+  .imageSection {
+    margin-right: var(--spacing-lg);
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  
+  .contentSection {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .trackTitle:after {
+    left: 0;
+    transform: none;
+  }
+}
