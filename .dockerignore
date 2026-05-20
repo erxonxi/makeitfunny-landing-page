@@ -1,0 +1,11 @@
+# Keep local/build artifacts and secrets out of Docker build context.
+.git
+.next
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pi
+reports
+.env*
+!.env.example
