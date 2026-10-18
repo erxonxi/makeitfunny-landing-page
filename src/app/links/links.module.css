@@ -1,0 +1,179 @@
+/* Link-in-bio: one column, thumb-sized rows, same look as the home page. */
+
+.wrap {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 4rem) 16px 3rem;
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.smiley {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 1.4rem;
+  border-radius: 50%;
+}
+
+/* Bounces on the beat (140 BPM) */
+@media (prefers-reduced-motion: no-preference) {
+  .smiley {
+    animation: beat calc(60s / 140) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+}
+
+@keyframes beat {
+  0% {
+    scale: 1.08;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+.head h1 {
+  font: 400 clamp(3.2rem, 15vw, 5.2rem) / 0.85 var(--display);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.head h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+.tagline {
+  margin: 1rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.motto {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or);
+  font-weight: 700;
+}
+
+.block {
+  margin: 0 0 1.5rem;
+}
+
+.kicker {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin: 0 0 0.6rem;
+}
+
+.block iframe {
+  border: 0;
+  width: 100%;
+  display: block;
+  background: #1a1a1a;
+  border-radius: 8px;
+}
+
+.block iframe[data-provider="youtube"] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--fg);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.row b {
+  display: block;
+  font: 400 1.45rem / 1.1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.row small {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 0.2rem;
+  transition: color 0.2s;
+}
+
+.row i {
+  font-style: normal;
+  font-size: 1.2rem;
+}
+
+.row:hover,
+.row:focus-visible {
+  background: var(--or);
+  border-color: var(--or);
+  color: #000;
+}
+
+.row:hover small,
+.row:focus-visible small {
+  color: #000;
+}
+
+/* The one that matters most right now */
+.hot {
+  background: var(--or);
+  border-color: var(--or);
+  color: #000;
+}
+
+.hot small {
+  color: #000;
+}
+
+.hot:hover,
+.hot:focus-visible {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.foot {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+}
+
+.foot a {
+  color: var(--dim);
+}

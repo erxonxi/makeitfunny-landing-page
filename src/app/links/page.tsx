@@ -1,117 +1,181 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import Section from "@/components/ui/Section";
-import MusicPlayer from "@/components/ui/MusicPlayer";
-import EventCard from "@/components/ui/EventCard";
-import { TracksService } from "@/services/tracks.service";
-import { SetsService } from "@/services/sets.service";
-import { EventsService } from "@/services/events.service";
-import {
-  IconBrandInstagram,
-  IconBrandSoundcloud,
-  IconBrandYoutube,
-} from "@tabler/icons-react";
-import styles from "./page.module.css";
+import { Player } from "@/components/site/Music";
+import { formatGigDate, formatLongDate } from "@/lib/content/dates";
+import { mailto, prettyUrl, safeHref } from "@/lib/content/links";
+import { getSiteData } from "@/lib/content/load";
+import { plain } from "@/lib/content/rich";
+import { shareMetadata, SITE_URL } from "@/lib/site";
+import s from "./links.module.css";
+
+export const revalidate = 300;
+
+const DESCRIPTION =
+  "Lo último de Make It Funny: música, fechas, redes, press kit y booking.";
 
 export const metadata: Metadata = {
-  title: "Make It Funny | Links",
-  description: "Accede a todas las redes sociales y contenido de Make It Funny",
+  title: "Links",
+  description: DESCRIPTION,
+  alternates: { canonical: "/links" },
+  ...shareMetadata("/links", "Links", DESCRIPTION),
 };
 
-export default async function LinksPage() {
-  const tracks = await TracksService.getTracks();
-  const sets = await SetsService.getSets();
-  const events = await EventsService.getEvents();
+type Row = {
+  key: string;
+  kicker: string;
+  title: string;
+  href: string;
+  hot?: boolean;
+};
 
-  const latestTrack = tracks.length > 0 ? tracks[tracks.length - 1] : null;
-  const latestSet = sets.length > 0 ? sets[sets.length - 1] : null;
-  const nextEvent = events.length > 0 ? events[0] : null;
+function RowLink({ row }: { row: Row }) {
+  const internal = row.href.startsWith("/");
+  const className = row.hot ? `${s.row} ${s.hot}` : s.row;
+  const body = (
+    <>
+      <span>
+        <small>{row.kicker}</small>
+        <b>{row.title}</b>
+      </span>
+      <i aria-hidden="true">{internal ? "→" : "↗"}</i>
+    </>
+  );
+  // Umami counts clicks on elements with data-umami-event.
+  const track = {
+    "data-umami-event": "links",
+    "data-umami-event-target": row.key,
+  };
+  return internal ? (
+    <Link className={className} href={row.href} {...track}>
+      {body}
+    </Link>
+  ) : (
+    <a
+      className={className}
+      href={row.href}
+      {...(row.href.startsWith("mailto:")
+        ? {}
+        : { target: "_blank", rel: "noopener noreferrer" })}
+      {...track}
+    >
+      {body}
+    </a>
+  );
+}
+
+export default async function LinksPage() {
+  const { profile, tracks, sets, upcomingGigs, preSaves } = await getSiteData();
+  const track = tracks[0];
+  const set = sets[0];
+  const gig = upcomingGigs[0];
+
+  const top: Row[] = preSaves.map((p) => ({
+    key: `presave-${p.id}`,
+    kicker: p.releaseDate
+      ? `Pre-save · sale el ${formatLongDate(p.releaseDate)}`
+      : "Pre-save · muy pronto",
+    title: p.title,
+    href: p.url,
+    hot: true,
+  }));
+
+  const rows: Row[] = [];
+  if (track && !track.embed && track.links[0]) {
+    rows.push({
+      key: "track",
+      kicker: "Último tema",
+      title: track.fullTitle,
+      href: track.links[0].href,
+    });
+  }
+  if (gig) {
+    rows.push({
+      key: "gig",
+      kicker: `Próxima fecha · ${formatGigDate(gig.date)}${gig.location ? ` · ${gig.location}` : ""}`,
+      title: gig.title,
+      href: safeHref(gig.link) ?? "/#fechas",
+      hot: !top.length,
+    });
+  }
+  if (set?.links[0]) {
+    rows.push({
+      key: "set",
+      kicker: "Último set",
+      title: set.fullTitle,
+      href: set.links[0].href,
+    });
+  }
+  for (const social of profile.socials) {
+    rows.push({
+      key: social.label.toLowerCase(),
+      kicker: social.label,
+      title: social.handle,
+      href: social.href,
+    });
+  }
+  rows.push(
+    {
+      key: "presskit",
+      kicker: "Press kit",
+      title: "Bio, fotos y rider",
+      href: "/presskit",
+    },
+    {
+      key: "booking",
+      kicker: "Booking",
+      title: profile.bookingEmail,
+      href: mailto(profile.bookingEmail, "Booking Make It Funny"),
+    },
+    { key: "web", kicker: "Web", title: prettyUrl(SITE_URL), href: "/" },
+  );
 
   return (
-    <div className={styles.container}>
-      <Section title="Make It Funny" className={styles.linksSection}>
-        <div className={styles.profileImage}>
-          <Image
-            src="/images/icon.webp"
-            alt="Make It Funny"
-            width={150}
-            height={150}
-            className={styles.icon}
-          />
-        </div>
-        <div className={styles.socialLinks}>
-          <Link
-            href="https://soundcloud.com/makeitfunny"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-          >
-            <IconBrandSoundcloud size={32} />
-            <span>SoundCloud</span>
-          </Link>
-          <Link
-            href="https://www.instagram.com/make.it.funny_"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-          >
-            <IconBrandInstagram size={32} />
-            <span>Instagram</span>
-          </Link>
-          <Link
-            href="https://www.youtube.com/@makeitfunnyy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-          >
-            <IconBrandYoutube size={32} />
-            <span>YouTube</span>
-          </Link>
-        </div>
+    <main className={s.wrap}>
+      <header className={s.head}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={s.smiley}
+          src="/smiley-flat.svg"
+          alt=""
+          width={112}
+          height={112}
+        />
+        <h1>
+          Make It <span>Funny</span>
+        </h1>
+        <p className={s.tagline}>{profile.tagline}</p>
+        <p className={s.motto}>{plain(profile.motto)}</p>
+      </header>
 
-        {nextEvent && (
-          <div className={styles.sectionItem}>
-            <h3 className={styles.sectionSubtitle}>Próximo Evento</h3>
-            <EventCard event={nextEvent} showMoreLink={true} />
-          </div>
-        )}
+      {top.length > 0 && (
+        <ul className={`${s.list} ${s.block}`}>
+          {top.map((row) => (
+            <li key={row.key}>
+              <RowLink row={row} />
+            </li>
+          ))}
+        </ul>
+      )}
 
-        {latestTrack && (
-          <div className={styles.sectionItem}>
-            <h3 className={styles.sectionSubtitle}>Último Track</h3>
-            <MusicPlayer
-              track={{
-                title: latestTrack.title,
-                image: latestTrack.image,
-                platforms: {
-                  youtube: latestTrack.links.youtube,
-                  spotify: latestTrack.links.spotify,
-                  appleMusic: latestTrack.links.appleMusic,
-                  soundcloud: latestTrack.links.soundcloud,
-                },
-              }}
-              showMoreLink={true}
-            />
-          </div>
-        )}
+      {track?.embed && (
+        <section className={s.block} aria-label="Último tema">
+          <p className={s.kicker}>Último tema · {track.fullTitle}</p>
+          <Player embed={track.embed} />
+        </section>
+      )}
 
-        {latestSet && (
-          <div className={styles.sectionItem}>
-            <h3 className={styles.sectionSubtitle}>Último Set</h3>
-            <MusicPlayer
-              track={{
-                title: latestSet.title,
-                platforms: {
-                  youtube: latestSet.links.youtube,
-                  soundcloud: latestSet.links.soundcloud,
-                },
-              }}
-              showMoreLink={true}
-            />
-          </div>
-        )}
-      </Section>
-    </div>
+      <ul className={s.list}>
+        {rows.map((row) => (
+          <li key={row.key}>
+            <RowLink row={row} />
+          </li>
+        ))}
+      </ul>
+
+      <p className={s.foot}>
+        © {new Date().getFullYear()} Make It Funny ·{" "}
+        <Link href="/">makeitfunny.es</Link>
+      </p>
+    </main>
   );
 }

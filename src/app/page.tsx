@@ -1,114 +1,87 @@
-import Hero from "@/components/ui/Hero";
-import Section from "@/components/ui/Section";
-import MusicPlayer from "@/components/ui/MusicPlayer";
-import EventCard from "@/components/ui/EventCard";
-import BioCard from "@/components/ui/BioCard";
-import PreSaveCard from "@/components/ui/PreSaveCard";
-import Divider from "@/components/layout/Divider";
-import { SetsService } from "@/services/sets.service";
-import { EventsService } from "@/services/events.service";
-import { TracksService } from "@/services/tracks.service";
-import { PreSaveTracksService } from "@/services/pre-save-tracks.service";
+import type { Metadata } from "next";
+import Announcer from "@/components/fx/Announcer";
+import Cursor from "@/components/fx/Cursor";
+import { PartyFx } from "@/components/fx/Party";
+import ScrollFx from "@/components/fx/ScrollFx";
+import StudioHost from "@/components/fx/StudioHost";
+import Bio, { Gallery } from "@/components/site/Bio";
+import { Booking, Footer, PressKit } from "@/components/site/Contact";
+import Dates from "@/components/site/Dates";
+import Hero from "@/components/site/Hero";
+import JsonLd from "@/components/site/JsonLd";
+import Music from "@/components/site/Music";
+import { getSiteData } from "@/lib/content/load";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Safety net: the Strapi webhook refreshes the page right away (app/api/revalidate).
+export const revalidate = 300;
+
+const MARQUEE = ["TEKNO ✕ ACIDCORE ✕ BARCELONA ✕ ", "HAZLO DIVERTIDO ✕ "];
 
 export default async function Home() {
-  const [sets, events, tracks, preSaves] = await Promise.all([
-    SetsService.getSets(),
-    EventsService.getEvents(),
-    TracksService.getTracks(),
-    PreSaveTracksService.getPreSaveTracks(),
-  ]);
-
-  const lastTrack = tracks[tracks.length - 1];
-  const lastSet = sets[sets.length - 1];
-  const nextEvent = events[events.length - 1];
-
-  const visibleSections = [
-    preSaves.length > 0 ? "presave" : null,
-    lastTrack ? "track" : null,
-    lastSet ? "set" : null,
-    nextEvent ? "event" : null,
-    "bio",
-  ].filter(Boolean);
+  const data = await getSiteData();
+  const { profile } = data;
 
   return (
     <>
-      <Hero />
+      <a className="skip" href="#musica">
+        Saltar al contenido
+      </a>
+      <Cursor />
+      <PartyFx />
+      <div className="curtain" aria-hidden="true" />
 
-      {preSaves.length > 0 && (
-        <Section
-          id="presave"
-          title={
-            preSaves.length > 1
-              ? "🚀 ¡Próximos Lanzamientos!"
-              : "🚀 ¡Próximo Lanzamiento!"
-          }
-          altBg={visibleSections.indexOf("presave") % 2 === 0}
-        >
-          {preSaves.slice(0, 2).map((preSave, index) => (
-            <div key={`presave-${index}`}>
-              <PreSaveCard preSave={preSave} />
-              {index < Math.min(preSaves.length, 2) - 1 && <Divider />}
-            </div>
-          ))}
-        </Section>
-      )}
+      <Hero motto={profile.motto} />
 
-      {lastTrack && (
-        <Section
-          id="music"
-          title="Última Canción"
-          altBg={visibleSections.indexOf("track") % 2 === 0}
-        >
-          <MusicPlayer
-            track={{
-              title: lastTrack.title,
-              image: lastTrack.image,
-              platforms: {
-                soundcloud: lastTrack.links.soundcloud,
-                youtube: lastTrack.links.youtube,
-                spotify: lastTrack.links.spotify,
-                appleMusic: lastTrack.links.appleMusic,
-              },
-            }}
-          />
-        </Section>
-      )}
+      <main>
+        <div className="marquee" aria-hidden="true">
+          <div className="track">
+            {[...MARQUEE, ...MARQUEE].map((text, i) => (
+              <span key={i} className={i % 2 ? "o" : undefined}>
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
 
-      {lastSet && (
-        <Section
-          id="music"
-          title="Último Set"
-          altBg={visibleSections.indexOf("set") % 2 === 0}
-        >
-          <MusicPlayer
-            track={{
-              title: lastSet.title,
-              platforms: {
-                soundcloud: lastSet.links.soundcloud,
-                youtube: lastSet.links.youtube,
-              },
-            }}
-          />
-        </Section>
-      )}
+        <Music tracks={data.tracks} sets={data.sets} preSaves={data.preSaves} />
+        <Bio profile={profile} />
+        <Gallery photos={profile.gallery} />
+        <Dates upcoming={data.upcomingGigs} past={data.pastGigs} />
+        <PressKit pdf={profile.presskitPdf} />
+        <Booking email={profile.bookingEmail} />
+      </main>
 
-      {nextEvent && (
-        <Section
-          id="events"
-          title="Próximo Evento"
-          altBg={visibleSections.indexOf("event") % 2 === 0}
-        >
-          <EventCard event={nextEvent} />
-        </Section>
-      )}
+      <Footer profile={profile} />
 
-      <Section
-        id="bio"
-        title="Make It Funny"
-        altBg={visibleSections.indexOf("bio") % 2 === 0}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style={{ position: "absolute" }}
       >
-        <BioCard content="Explorando mis límites con una filosofía clara: hagas lo que hagas, hazlo divertido." />
-      </Section>
+        <filter id="warp">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".012 .06"
+            numOctaves={2}
+            seed={3}
+          >
+            <animate
+              attributeName="seed"
+              values="1;9;1"
+              dur="0.6s"
+              repeatCount="indefinite"
+            />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale={22} />
+        </filter>
+      </svg>
+      <Announcer />
+      <ScrollFx />
+      <StudioHost />
+      <JsonLd data={data} />
     </>
   );
 }
