@@ -1,0 +1,587 @@
+/* A4 press kit (EPK). On screen: sheets with a toolbar. On paper: just the sheets. */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.doc {
+  --pk-dim: #8a867f;
+  --pk-line: #2a2a2a;
+  font: 10.5pt/1.55 var(--mono);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: 5rem 0 4rem;
+  display: grid;
+  justify-content: center;
+  gap: 2rem;
+  background: #1a1a1a;
+  min-height: 100vh;
+}
+
+.toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem clamp(1rem, 3vw, 2rem);
+  background: #0b0b0bee;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.toolbar a {
+  text-decoration: none;
+}
+
+.toolbar a:hover {
+  color: var(--or);
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.button {
+  background: var(--or);
+  color: #000;
+  border: 0;
+  border-radius: 99px;
+  padding: 0.6rem 1.1rem;
+  font: 700 0.72rem var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.toolbar .button:hover {
+  background: var(--fg);
+  color: #000;
+}
+
+.ghost {
+  background: none;
+  color: var(--fg);
+  border: 1px solid var(--fg);
+}
+
+/* ---------- sheet ---------- */
+
+.page {
+  width: 210mm;
+  /* Long CMS content makes a sheet longer instead of overlapping the footer. */
+  min-height: 297mm;
+  position: relative;
+  overflow: hidden;
+  padding: 18mm 16mm;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 10px 40px #0008;
+}
+
+.page a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.page img {
+  display: block;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 0.85;
+}
+
+.page h2 {
+  font-size: 64pt;
+  color: var(--bg);
+  -webkit-text-stroke: 1.2px var(--fg);
+  margin: 8mm 0;
+}
+
+.page h2 b {
+  color: var(--or);
+  -webkit-text-stroke: 0;
+  font-weight: 400;
+}
+
+.hd,
+.ft {
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  letter-spacing: 0.25em;
+  color: var(--pk-dim);
+  text-transform: uppercase;
+}
+
+.hd {
+  top: 9mm;
+}
+
+.ft {
+  bottom: 9mm;
+  letter-spacing: 0.2em;
+}
+
+.or {
+  color: var(--or);
+}
+
+.lang {
+  font-size: 7pt;
+  letter-spacing: 0.3em;
+  color: var(--or);
+  margin-bottom: 3mm;
+  text-transform: uppercase;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10mm;
+}
+
+/* ---------- cover ---------- */
+
+.cover {
+  padding: 0;
+}
+
+.coverImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The default cover already fades to black; this keeps the title readable on any CMS photo. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, #0b0b0bb3 78%, #0b0b0b);
+}
+
+.kicker {
+  position: absolute;
+  z-index: 1;
+  top: 16mm;
+  left: 16mm;
+  right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.coverIn {
+  position: absolute;
+  z-index: 1;
+  left: 16mm;
+  right: 16mm;
+  bottom: 20mm;
+}
+
+.cover h1 {
+  font-size: 96pt;
+  letter-spacing: -0.01em;
+}
+
+.cover h1 span {
+  color: var(--bg);
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+.logo {
+  width: 30mm;
+  height: auto;
+  margin-bottom: 8mm;
+}
+
+.tag {
+  font-size: 9pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 5mm;
+}
+
+.motto {
+  color: var(--or);
+  font-weight: 700;
+}
+
+/* ---------- bio ---------- */
+
+.lead {
+  font-size: 13pt;
+  line-height: 1.4;
+}
+
+.lead b {
+  color: var(--or);
+}
+
+.bioImg {
+  display: block;
+  height: 82mm;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  margin-top: 10mm;
+  border: 1px solid var(--pk-line);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--pk-line);
+  margin-top: 10mm;
+}
+
+.facts div {
+  padding: 4mm 3mm 0 0;
+}
+
+.facts b {
+  display: block;
+  font: 400 18pt var(--display);
+  color: var(--or);
+  text-transform: uppercase;
+}
+
+.facts span {
+  font-size: 7pt;
+  letter-spacing: 0.15em;
+  color: var(--pk-dim);
+  text-transform: uppercase;
+}
+
+/* ---------- music + dates ---------- */
+
+.rel {
+  display: grid;
+  grid-template-columns: 36mm 1fr;
+  gap: 7mm;
+  padding: 5mm 0;
+  border-top: 1px solid var(--pk-line);
+  align-items: center;
+}
+
+.cov {
+  width: 36mm;
+  height: 36mm;
+  background: #151515;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pk-line);
+  overflow: hidden;
+  font: 400 22pt var(--display);
+  color: var(--or);
+  text-align: center;
+}
+
+.cov img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cov .smiley {
+  width: 110px;
+  height: auto;
+}
+
+.rel h3 {
+  font-size: 24pt;
+  margin: 0 0 2mm;
+  line-height: 1.2;
+}
+
+.rel small {
+  color: var(--pk-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 7pt;
+}
+
+.lk {
+  display: block;
+  font-size: 8pt;
+  margin-top: 1.5mm;
+  word-break: break-all;
+}
+
+.lk b {
+  color: var(--or);
+  letter-spacing: 0.1em;
+  margin-right: 2mm;
+  text-transform: uppercase;
+}
+
+.page .subhead {
+  font-size: 40pt;
+  margin: 6mm 0 4mm;
+}
+
+.soon {
+  font: 400 22pt var(--display);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.note {
+  font-size: 7.5pt;
+  color: var(--pk-dim);
+  margin-top: 5mm;
+}
+
+.gig {
+  display: grid;
+  grid-template-columns: 35mm 1fr 45mm;
+  gap: 5mm;
+  padding: 4mm 0;
+  border-top: 1px solid var(--pk-line);
+  align-items: baseline;
+}
+
+.gig:last-of-type {
+  border-bottom: 1px solid var(--pk-line);
+}
+
+.gig time {
+  font: 400 18pt var(--display);
+  color: var(--or);
+}
+
+.gig strong {
+  font: 400 16pt var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.gig span {
+  font-size: 8pt;
+  color: var(--pk-dim);
+  text-align: right;
+}
+
+.tray {
+  margin-top: 4mm;
+  border-top: 1px solid var(--pk-line);
+  padding-top: 6mm;
+  font-size: 9.5pt;
+}
+
+.tray b {
+  color: var(--or);
+}
+
+.tray p + p {
+  color: var(--pk-dim);
+  font-size: 8pt;
+}
+
+/* ---------- photos ---------- */
+
+.phGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 88mm 112mm;
+  gap: 4mm;
+}
+
+.phGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fewer photos in the CMS: keep the page full anyway. */
+.phGrid.two {
+  grid-template-rows: 100mm 100mm;
+}
+
+.phGrid.one {
+  grid-template-rows: 204mm;
+}
+
+.phGrid.two img,
+.phGrid.one img {
+  grid-column: 1 / 3;
+}
+
+.phGrid .wide {
+  grid-column: 1 / 3;
+  object-position: 50% 35%;
+}
+
+.phGrid .tall {
+  object-position: 50% 25%;
+}
+
+/* ---------- rider + contact ---------- */
+
+.rider {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.rider th,
+.rider td {
+  padding: 3.2mm 0;
+  border-top: 1px solid var(--pk-line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.rider th {
+  width: 52mm;
+  color: var(--pk-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 7.5pt;
+  font-weight: 400;
+}
+
+.rider b {
+  color: var(--fg);
+}
+
+.en2 {
+  color: var(--pk-dim);
+  font-size: 7.5pt;
+}
+
+.contact {
+  margin-top: 8mm;
+  border-top: 2px solid var(--or);
+  padding-top: 7mm;
+}
+
+.page .mail {
+  font: 400 34pt var(--display);
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+.cl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin-top: 5mm;
+  font-size: 9pt;
+}
+
+.cl span {
+  display: block;
+  font-size: 7pt;
+  color: var(--pk-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* The last sheet keeps the signature at the bottom, after the contact. */
+.end {
+  display: flex;
+  flex-direction: column;
+}
+
+.signRow {
+  margin-top: auto;
+  padding-top: 8mm;
+  margin-bottom: 4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.sign {
+  font: 400 30pt/1 var(--display);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.sign b {
+  display: block;
+  color: var(--or);
+  font-weight: 400;
+}
+
+.signLogo {
+  flex: none;
+  width: 90px;
+  height: 90px;
+}
+
+/* ---------- small screens: shrink the sheets ---------- */
+
+@media screen and (max-width: 860px) {
+  .page {
+    zoom: 0.8;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .page {
+    zoom: 0.62;
+  }
+
+  .toolbar .hideSm {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .page {
+    zoom: 0.46;
+  }
+
+  .doc {
+    gap: 1rem;
+  }
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+
+  .doc {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .page {
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .page:last-child {
+    break-after: auto;
+  }
+}

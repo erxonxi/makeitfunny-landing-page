@@ -30,7 +30,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # NEXT_PUBLIC_CMS_API_URL is safe to pass as a build arg. CMS_API_TOKEN must be
 # passed as a BuildKit secret: --secret id=cms_api_token,env=CMS_API_TOKEN
-ARG NEXT_PUBLIC_CMS_API_URL
+ARG NEXT_PUBLIC_CMS_API_URL=https://cms.makeitfunny.es
 ENV NEXT_PUBLIC_CMS_API_URL=${NEXT_PUBLIC_CMS_API_URL}
 
 RUN --mount=type=secret,id=cms_api_token,required=true \
@@ -47,6 +47,10 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# Pass at runtime (docker run -e ...), never bake them into the image:
+#   CMS_API_TOKEN      pages refresh in the background with fresh CMS data
+#   REVALIDATE_SECRET  lets the Strapi webhook refresh them at once
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs

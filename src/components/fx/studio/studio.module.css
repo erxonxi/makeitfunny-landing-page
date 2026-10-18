@@ -1,0 +1,821 @@
+/* The acid studio: a full-screen dialog with a 303 and a 909. */
+
+.studio {
+  --cols: 16;
+  --pad: clamp(1rem, 3vw, 2.5rem);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 14px/1.5 var(--mono);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Literal colours: older browsers don't pass custom properties to ::backdrop. */
+.studio::backdrop {
+  background: #0b0b0bd1;
+  backdrop-filter: blur(10px);
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) var(--pad) 3rem;
+}
+
+.studio button {
+  font-family: var(--mono);
+}
+
+.studio button:focus-visible,
+.dial:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
+/* ---------- header and transport ---------- */
+
+.top {
+  animation: rise-in 0.7s var(--ease-out) both;
+}
+
+.kicker {
+  margin: 0 0 0.6rem;
+  color: var(--or);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font: 400 clamp(3.2rem, 10vw, 7.5rem) / 0.88 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.lede {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: #efebe3b0;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.8rem calc(-1 * var(--pad)) 0;
+  padding: 0.75rem var(--pad);
+  background: #0b0b0be0;
+  backdrop-filter: blur(12px);
+  border-block: 1px solid var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  border: 1px solid #efebe366;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: #000;
+}
+
+.go {
+  min-width: 7.4rem;
+  justify-content: center;
+  background: var(--or);
+  border-color: var(--or);
+  color: #000;
+}
+
+.go:hover {
+  background: var(--fg);
+}
+
+.close {
+  margin-left: auto;
+}
+
+/* The loop's 16 steps as lights, in the sticky bar. */
+.chase {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+}
+
+.chase i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #efebe31f;
+}
+
+.chase i:nth-child(4n + 1) {
+  margin-left: 7px;
+  background: #efebe338;
+}
+
+.chase i[data-now] {
+  background: var(--or);
+  box-shadow: 0 0 10px var(--or);
+}
+
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.tempo,
+.seg,
+.pages {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 3px;
+  border: 1px solid #efebe333;
+  border-radius: 99px;
+}
+
+.tempo button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.1rem;
+}
+
+.tempo button:hover:not(:disabled) {
+  background: var(--fg);
+  color: #000;
+}
+
+.tempo button:disabled {
+  opacity: 0.3;
+}
+
+.bpm {
+  min-width: 5.6rem;
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: #efebe399;
+}
+
+.bpm b {
+  font: 400 1.35rem/1 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.seg button,
+.pages button {
+  height: 2.2rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: #efebe3b0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seg button:hover,
+.pages button:hover {
+  color: var(--fg);
+}
+
+.seg button[aria-pressed="true"],
+.pages button[aria-pressed="true"] {
+  background: var(--fg);
+  color: #000;
+}
+
+/* Only phones need the 1–8 / 9–16 switch. */
+.pages {
+  display: none;
+}
+
+.pages button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pages i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--or);
+  opacity: 0;
+}
+
+.inner[data-playing="0"] .pages button:first-child i,
+.inner[data-playing="1"] .pages button:last-child i {
+  opacity: 1;
+}
+
+.banner {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--or);
+  border-radius: 10px;
+  color: var(--or);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.foot {
+  margin: 2rem 0 0;
+  color: var(--dim);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* ---------- machines ---------- */
+
+.machine {
+  position: relative;
+  margin-top: 1.6rem;
+  padding: clamp(1.1rem, 2.6vw, 1.9rem);
+  border-radius: 18px;
+  animation: drop 0.9s var(--ease-out) both;
+}
+
+/* The 303: brushed silver, black knobs. */
+.tb {
+  --ink: #161514;
+  --track: #16151426;
+  --cell: #1d1d1d;
+  --cell-beat: #262626;
+  --cell-now: #3d3d3d;
+  --tilt: -1.6deg;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(90deg, #ffffff0d 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #efece5, #d5d1c8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 0 #0000001f,
+    0 40px 80px -30px #000;
+  animation-delay: 0.08s;
+}
+
+/* The 909: charcoal, orange lights. */
+.tr {
+  --ink: var(--fg);
+  --track: #efebe31f;
+  --cell: #262523;
+  --cell-beat: #302f2c;
+  --cell-now: #4a4844;
+  --tilt: 1.3deg;
+  color: var(--ink);
+  background: linear-gradient(180deg, #201f1d, #141413);
+  border: 1px solid #ffffff12;
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    0 40px 80px -30px #000;
+  animation-delay: 0.2s;
+}
+
+.screws i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 42%, #0000004d 42% 58%, transparent 58%),
+    radial-gradient(circle at 35% 35%, #ffffff80, #8a867e 70%);
+}
+
+.tr .screws i {
+  background:
+    linear-gradient(45deg, transparent 42%, #000000b3 42% 58%, transparent 58%),
+    radial-gradient(circle at 35% 35%, #6b6863, #2a2927 70%);
+}
+
+.screws i:nth-child(1) {
+  top: 9px;
+  left: 9px;
+}
+.screws i:nth-child(2) {
+  top: 9px;
+  right: 9px;
+}
+.screws i:nth-child(3) {
+  bottom: 9px;
+  left: 9px;
+}
+.screws i:nth-child(4) {
+  bottom: 9px;
+  right: 9px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.brand {
+  margin: 0;
+  font: 400 clamp(1.7rem, 3.6vw, 2.5rem) / 1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.brand b {
+  font-weight: 400;
+  color: var(--or);
+}
+
+.brand small {
+  display: block;
+  margin-top: 0.45rem;
+  font: 700 0.6rem/1 var(--mono);
+  letter-spacing: 0.3em;
+  opacity: 0.55;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tool {
+  min-height: 2.2rem;
+  padding: 0 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tb .tool:hover,
+.tb .tool[aria-pressed="true"] {
+  background: var(--ink);
+  color: #efece5;
+}
+
+.tr .tool:hover,
+.tr .tool[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or);
+  color: #000;
+}
+
+/* ---------- knobs ---------- */
+
+.knobs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.1rem 1.3rem;
+  margin-bottom: 1.6rem;
+}
+
+.knob,
+.wave {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 4.1rem;
+}
+
+.dial {
+  --size: 50px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  /* The value arc runs from 7 to 5 o'clock, like on the hardware. */
+  background: conic-gradient(
+    from -135deg,
+    var(--or) calc(var(--p) * 270deg),
+    var(--track) 0 270deg,
+    transparent 0
+  );
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.cap {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a4846, #0e0e0e 72%);
+  box-shadow:
+    0 4px 8px #00000080,
+    inset 0 1px 0 #ffffff26;
+  rotate: var(--a);
+}
+
+.cap::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 34%;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #efebe3;
+}
+
+.knob[data-active] .cap::after,
+.knob:has(.dial:focus-visible) .cap::after {
+  background: var(--or);
+}
+
+.knobText {
+  position: relative;
+  display: grid;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knobName,
+.knobValue {
+  grid-area: 1 / 1;
+}
+
+.knobValue {
+  opacity: 0;
+  color: var(--or);
+}
+
+.tb .knobValue {
+  color: #c43f00;
+}
+
+.knob[data-active] .knobName,
+.knob:has(.dial:focus-visible) .knobName {
+  opacity: 0;
+}
+
+.knob[data-active] .knobValue,
+.knob:has(.dial:focus-visible) .knobValue {
+  opacity: 1;
+}
+
+.waveBtns {
+  display: flex;
+  height: 50px;
+  align-items: center;
+}
+
+.waveBtns button {
+  height: 2rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.waveBtns button:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.waveBtns button:last-child {
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+}
+
+.waveBtns button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #efece5;
+}
+
+/* The 909's red-LED tempo readout. */
+.display {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 0.2rem;
+  height: 50px;
+  padding: 0 0.8rem;
+  border-radius: 6px;
+  background: #050505;
+  box-shadow: inset 0 2px 6px #000;
+}
+
+.display span {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #efebe366;
+}
+
+.display b {
+  font: 700 1.5rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--or);
+  text-shadow: 0 0 10px #ff5a00a6;
+}
+
+/* ---------- step grids ---------- */
+
+.roll {
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: #121212;
+  box-shadow:
+    inset 0 2px 10px #000000b3,
+    0 1px 0 #ffffff;
+  color: var(--fg);
+}
+
+.grid {
+  display: grid;
+  gap: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.machine[data-muted] .grid {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.row,
+.leds {
+  --label: 3.6rem;
+  display: grid;
+  grid-template-columns: var(--label) repeat(var(--cols), minmax(0, 1fr));
+  gap: 3px;
+}
+
+.row[data-gap] {
+  margin-top: 0.6rem;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: center;
+  padding-right: 0.4rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #efebe380;
+}
+
+.row[data-v="root"] .rowLabel {
+  color: var(--or);
+}
+
+.cell {
+  --on: var(--or);
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--cell);
+}
+
+.cell[data-beat="1"] {
+  background: var(--cell-beat);
+}
+
+.row[data-v="root"] .cell:not([aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 1px #ff5a0026;
+}
+
+.cell:hover {
+  background: var(--cell-now);
+}
+
+.cell[aria-pressed="true"] {
+  background: var(--on);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--on) 50%, transparent);
+}
+
+.row[data-v="acc"] .cell {
+  --on: var(--fg);
+}
+
+.row[data-v="slide"] .cell[aria-pressed="true"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--or) 0 4px,
+    #ff5a0059 4px 8px
+  );
+}
+
+/* The playhead: a lit column, and a flash on the steps that sound. */
+.cell[data-now]:not([aria-pressed="true"]) {
+  background: var(--cell-now);
+}
+
+.cell[aria-pressed="true"][data-now] {
+  background: #ffd9c2;
+  box-shadow: 0 0 18px var(--or);
+}
+
+.leds {
+  margin-top: 0.55rem;
+}
+
+.leds span {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #efebe366;
+}
+
+.leds span[data-beat="1"] {
+  color: #efebe3a6;
+}
+
+.leds i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #efebe31f;
+}
+
+.leds span[data-now] i {
+  background: var(--or);
+  box-shadow: 0 0 8px var(--or);
+}
+
+.pads .cell {
+  height: 38px;
+  border-radius: 5px;
+}
+
+.pads .rowLabel {
+  color: #efebe3b0;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-80px) rotate(var(--tilt));
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- phones: half a bar at a time ---------- */
+
+@media (max-width: 720px) {
+  .studio {
+    --cols: 8;
+  }
+
+  .p0 [data-half="1"],
+  .p1 [data-half="0"] {
+    display: none;
+  }
+
+  .pages {
+    display: inline-flex;
+  }
+
+  .chase {
+    display: none;
+  }
+
+  .bar {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .go,
+  .close {
+    flex: none;
+    justify-content: center;
+    width: 2.6rem;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .tempo button {
+    width: 2rem;
+  }
+
+  .pages button {
+    padding: 0 0.55rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* Icon-only on phones; screen readers still hear "Dale" and "Cerrar". */
+  .squeeze {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .bpm {
+    min-width: 2.8rem;
+  }
+
+  .knobs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr));
+    justify-items: center;
+    column-gap: 0.4rem;
+  }
+
+  .display {
+    width: 4.1rem;
+    padding: 0 0.5rem;
+  }
+
+  .row,
+  .leds {
+    --label: 3rem;
+  }
+
+  .cell {
+    height: 26px;
+  }
+
+  .pads .cell {
+    height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  .seg button {
+    padding: 0 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
