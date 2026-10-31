@@ -215,7 +215,8 @@
   color: #000;
 }
 
-/* Only phones need the 1–8 / 9–16 switch. */
+/* Only phones need the 1–8 / 9–16 switch: two halves of eight lights, with
+   the playhead running across both, so the 16 steps are always in sight. */
 .pages {
   display: none;
 }
@@ -223,20 +224,34 @@
 .pages button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
 }
 
-.pages i {
-  width: 6px;
-  height: 6px;
+.lights {
+  display: flex;
+  gap: 4px;
+}
+
+.lights i {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--or);
-  opacity: 0;
+  background: #efebe333;
 }
 
-.inner[data-playing="0"] .pages button:first-child i,
-.inner[data-playing="1"] .pages button:last-child i {
-  opacity: 1;
+.lights i:nth-child(5) {
+  margin-left: 4px;
+}
+
+.pages button[aria-pressed="true"] .lights i {
+  background: #0000004d;
+}
+
+.pages button .lights i[data-now] {
+  background: var(--or);
+  box-shadow: 0 0 8px var(--or);
 }
 
 .banner {
@@ -753,28 +768,10 @@
   }
 }
 
-/* ---------- phones: half a bar at a time ---------- */
+/* ---------- phones ---------- */
 
 @media (max-width: 720px) {
-  .studio {
-    --cols: 8;
-  }
-
-  .p0 [data-half="1"],
-  .p1 [data-half="0"] {
-    display: none;
-  }
-
-  .pages {
-    display: inline-flex;
-  }
-
-  .chase {
-    display: none;
-  }
-
   .bar {
-    flex-wrap: nowrap;
     gap: 0.4rem;
   }
 
@@ -789,11 +786,6 @@
 
   .tempo button {
     width: 2rem;
-  }
-
-  .pages button {
-    padding: 0 0.55rem;
-    letter-spacing: 0.06em;
   }
 
   /* Icon-only on phones; screen readers still hear "Dale" and "Cerrar". */
@@ -833,10 +825,6 @@
 
   .pads .cell {
     height: 44px;
-  }
-
-  .pages button {
-    white-space: nowrap;
   }
 
   /* The steps first: less intro above them, the knobs folded away. */
@@ -882,6 +870,64 @@
   /* The bar above already shows the tempo. */
   .display {
     display: none;
+  }
+}
+
+/* Under 600px 16 steps don't fit a finger: half the loop at a time. The
+   halves get a row of their own under the transport, and a sideways swipe
+   on the steps flips them (pan-y leaves that gesture to us). */
+@media (max-width: 599px) {
+  .studio {
+    --cols: 8;
+  }
+
+  .p0 [data-half="1"],
+  .p1 [data-half="0"] {
+    display: none;
+  }
+
+  .chase {
+    display: none;
+  }
+
+  .bar {
+    row-gap: 0.5rem;
+  }
+
+  .pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .grid {
+    touch-action: pan-y;
+  }
+}
+
+/* The half that comes in slides from its side, like turning the page. */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .p0 [data-half="0"] {
+    animation: from-left 0.25s var(--ease-out);
+  }
+
+  .p1 [data-half="1"] {
+    animation: from-right 0.25s var(--ease-out);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 
@@ -931,8 +977,13 @@
   }
 
   .pages button {
+    gap: 0.45rem;
     padding: 0 0.4rem;
     letter-spacing: 0;
+  }
+
+  .lights {
+    gap: 3px;
   }
 }
 

@@ -98,7 +98,6 @@ export default function Studio() {
       lit.forEach((el) => el.removeAttribute("data-now"));
       lit = step < 0 ? [] : [...root.querySelectorAll(`[data-col="${step}"]`)];
       lit.forEach((el) => el.setAttribute("data-now", ""));
-      root.dataset.playing = step < 0 ? "" : String(step >> 3);
     });
   }, []);
 
@@ -274,7 +273,12 @@ function Share() {
   );
 }
 
-/** Phones show half a bar at a time; the dot marks the half that is playing. */
+/**
+ * Phones show half the loop at a time. Each half carries its eight lights,
+ * and the playhead runs across both, so the other half is never out of mind.
+ * It doesn't follow the playhead on its own: at 140 BPM a half lasts under a
+ * second, and the steps would move under the finger.
+ */
 function Pages() {
   const page = useStudio((st) => st.page);
   return (
@@ -287,7 +291,11 @@ function Pages() {
           onClick={() => studioStore.set({ page: p })}
         >
           {p ? "9–16" : "1–8"}
-          <i aria-hidden="true" />
+          <span className={s.lights} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <i key={i} data-col={p * 8 + i} />
+            ))}
+          </span>
         </button>
       ))}
     </div>
@@ -695,6 +703,8 @@ type RowSpec = {
 /* Mouse drag painting: the press decides on/off, the drag repeats it. */
 let painting: { kind: string; value: boolean } | null = null;
 let pressedWithMouse = false;
+/* When a finger last flipped the half: that touch must not switch a step. */
+let swipedAt = -Infinity;
 
 function paint(kind: string, on: boolean, set: (on: boolean) => void) {
   return {
@@ -711,12 +721,14 @@ function paint(kind: string, on: boolean, set: (on: boolean) => void) {
     onClick(e: MouseEvent<HTMLButtonElement>) {
       // Keyboard and touch toggle here; a mouse press already did on pointerdown.
       if (e.detail > 0 && pressedWithMouse) return;
+      if (performance.now() - swipedAt < 500) return;
       set(!on);
     },
   };
 }
 
-const NARROW = "(max-width: 720px)";
+/* Where the grid shows half the loop: keep it in step with the CSS. */
+const NARROW = "(max-width: 599px)";
 
 function onNarrowChange(callback: () => void) {
   const query = matchMedia(NARROW);
@@ -735,10 +747,11 @@ function useNarrow() {
 /**
  * Rows of toggle buttons with one tab stop: arrows move around, Home/End jump
  * to the ends, Enter or Space switch a step. On phones, moving past the
- * visible half flips the page.
+ * visible half flips the page, and so does a sideways swipe.
  */
 function Grid({ label, rows }: { label: string; rows: RowSpec[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const hint = useId();
   const page = useStudio((st) => st.page);
   const narrow = useNarrow();
@@ -788,6 +801,24 @@ function Grid({ label, rows }: { label: string; rows: RowSpec[] }) {
     go(r, c);
   };
 
+  const onSwipeStart = (e: PointerEvent<HTMLDivElement>) => {
+    swipe.current =
+      narrow && e.pointerType !== "mouse"
+        ? { x: e.clientX, y: e.clientY }
+        : null;
+  };
+
+  const onSwipeEnd = (e: PointerEvent<HTMLDivElement>) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    swipedAt = performance.now();
+    studioStore.set({ page: dx < 0 ? 1 : 0 });
+  };
+
   const onFocus = (e: FocusEvent<HTMLDivElement>) => {
     const { r, col } = (e.target as HTMLElement).dataset;
     if (r === undefined || col === undefined) return;
@@ -804,6 +835,11 @@ function Grid({ label, rows }: { label: string; rows: RowSpec[] }) {
       aria-describedby={hint}
       onKeyDown={onKeyDown}
       onFocus={onFocus}
+      onPointerDown={onSwipeStart}
+      onPointerUp={onSwipeEnd}
+      onPointerCancel={() => {
+        swipe.current = null;
+      }}
     >
       <p id={hint} className="sr">
         Usa las flechas para moverte y Enter o Espacio para activar un paso.
