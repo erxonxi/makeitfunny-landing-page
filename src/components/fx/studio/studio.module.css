@@ -31,8 +31,10 @@
   padding: clamp(1.5rem, 5vw, 3.5rem) var(--pad) 3rem;
 }
 
+/* manipulation: quick taps on the steps toggle them, never zoom the page. */
 .studio button {
   font-family: var(--mono);
+  touch-action: manipulation;
 }
 
 .studio button:focus-visible,
@@ -108,22 +110,12 @@
     border-color 0.2s;
 }
 
-.btn:hover {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: #000;
-}
-
 .go {
   min-width: 7.4rem;
   justify-content: center;
   background: var(--or);
   border-color: var(--or);
   color: #000;
-}
-
-.go:hover {
-  background: var(--fg);
 }
 
 .close {
@@ -185,11 +177,6 @@
   font-size: 1.1rem;
 }
 
-.tempo button:hover:not(:disabled) {
-  background: var(--fg);
-  color: #000;
-}
-
 .tempo button:disabled {
   opacity: 0.3;
 }
@@ -222,18 +209,14 @@
   text-transform: uppercase;
 }
 
-.seg button:hover,
-.pages button:hover {
-  color: var(--fg);
-}
-
 .seg button[aria-pressed="true"],
 .pages button[aria-pressed="true"] {
   background: var(--fg);
   color: #000;
 }
 
-/* Only phones need the 1–8 / 9–16 switch. */
+/* Only phones need the 1–8 / 9–16 switch: two halves of eight lights, with
+   the playhead running across both, so the 16 steps are always in sight. */
 .pages {
   display: none;
 }
@@ -241,20 +224,34 @@
 .pages button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.6rem;
+  white-space: nowrap;
 }
 
-.pages i {
-  width: 6px;
-  height: 6px;
+.lights {
+  display: flex;
+  gap: 4px;
+}
+
+.lights i {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--or);
-  opacity: 0;
+  background: #efebe333;
 }
 
-.inner[data-playing="0"] .pages button:first-child i,
-.inner[data-playing="1"] .pages button:last-child i {
-  opacity: 1;
+.lights i:nth-child(5) {
+  margin-left: 4px;
+}
+
+.pages button[aria-pressed="true"] .lights i {
+  background: #0000004d;
+}
+
+.pages button .lights i[data-now] {
+  background: var(--or);
+  box-shadow: 0 0 8px var(--or);
 }
 
 .banner {
@@ -403,17 +400,20 @@
   text-transform: uppercase;
 }
 
-.tb .tool:hover,
 .tb .tool[aria-pressed="true"] {
   background: var(--ink);
   color: #efece5;
 }
 
-.tr .tool:hover,
 .tr .tool[aria-pressed="true"] {
   background: var(--or);
   border-color: var(--or);
   color: #000;
+}
+
+/* Fold-away knobs: only phones show the button (see the end of the file). */
+.soundToggle {
+  display: none;
 }
 
 /* ---------- knobs ---------- */
@@ -448,7 +448,8 @@
     transparent 0
   );
   cursor: ns-resize;
-  touch-action: none;
+  /* An up-down swipe scrolls the studio; a finger turns the knob sideways. */
+  touch-action: pan-y;
 }
 
 .cap {
@@ -642,10 +643,6 @@
   box-shadow: inset 0 0 0 1px #ff5a0026;
 }
 
-.cell:hover {
-  background: var(--cell-now);
-}
-
 .cell[aria-pressed="true"] {
   background: var(--on);
   box-shadow: 0 0 10px color-mix(in srgb, var(--on) 50%, transparent);
@@ -711,6 +708,47 @@
   color: #efebe3b0;
 }
 
+/* ---------- hover, only where there is a mouse ---------- */
+
+/* On touch screens :hover sticks after a tap, and a step just switched off
+   would stay lit like the playhead. */
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: #000;
+  }
+
+  .go:hover {
+    background: var(--fg);
+  }
+
+  .tempo button:hover:not(:disabled) {
+    background: var(--fg);
+    color: #000;
+  }
+
+  .seg button:not([aria-pressed="true"]):hover,
+  .pages button:not([aria-pressed="true"]):hover {
+    color: var(--fg);
+  }
+
+  .tb .tool:hover {
+    background: var(--ink);
+    color: #efece5;
+  }
+
+  .tr .tool:hover {
+    background: var(--or);
+    border-color: var(--or);
+    color: #000;
+  }
+
+  .cell:not([aria-pressed="true"]):hover {
+    background: var(--cell-now);
+  }
+}
+
 /* ---------- motion ---------- */
 
 @keyframes drop {
@@ -730,28 +768,10 @@
   }
 }
 
-/* ---------- phones: half a bar at a time ---------- */
+/* ---------- phones ---------- */
 
 @media (max-width: 720px) {
-  .studio {
-    --cols: 8;
-  }
-
-  .p0 [data-half="1"],
-  .p1 [data-half="0"] {
-    display: none;
-  }
-
-  .pages {
-    display: inline-flex;
-  }
-
-  .chase {
-    display: none;
-  }
-
   .bar {
-    flex-wrap: nowrap;
     gap: 0.4rem;
   }
 
@@ -766,11 +786,6 @@
 
   .tempo button {
     width: 2rem;
-  }
-
-  .pages button {
-    padding: 0 0.55rem;
-    letter-spacing: 0.06em;
   }
 
   /* Icon-only on phones; screen readers still hear "Dale" and "Cerrar". */
@@ -805,11 +820,114 @@
   }
 
   .cell {
-    height: 26px;
+    height: 32px;
   }
 
   .pads .cell {
     height: 44px;
+  }
+
+  /* The steps first: less intro above them, the knobs folded away. */
+  .inner {
+    padding-top: 1.25rem;
+  }
+
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .lede {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .bar {
+    margin-top: 1.2rem;
+  }
+
+  .soundToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-bottom: 1.2rem;
+    padding: 0 1rem;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sound:not([data-open]) {
+    display: none;
+  }
+
+  /* The bar above already shows the tempo. */
+  .display {
+    display: none;
+  }
+}
+
+/* Under 600px 16 steps don't fit a finger: half the loop at a time. The
+   halves get a row of their own under the transport, and a sideways swipe
+   on the steps flips them (pan-y leaves that gesture to us). */
+@media (max-width: 599px) {
+  .studio {
+    --cols: 8;
+  }
+
+  .p0 [data-half="1"],
+  .p1 [data-half="0"] {
+    display: none;
+  }
+
+  .chase {
+    display: none;
+  }
+
+  .bar {
+    row-gap: 0.5rem;
+  }
+
+  .pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .grid {
+    touch-action: pan-y;
+  }
+}
+
+/* The half that comes in slides from its side, like turning the page. */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .p0 [data-half="0"] {
+    animation: from-left 0.25s var(--ease-out);
+  }
+
+  .p1 [data-half="1"] {
+    animation: from-right 0.25s var(--ease-out);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 
@@ -817,5 +935,66 @@
   .seg button {
     padding: 0 0.6rem;
     letter-spacing: 0.08em;
+  }
+}
+
+/* The smallest phones: the transport bar must still fit in one line, and the
+   steps take the room of the margins. */
+@media (max-width: 359px) {
+  .studio {
+    --pad: 0.75rem;
+  }
+
+  /* Narrow sides only: the screws sit in the corners. */
+  .machine {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .roll {
+    padding: 0.4rem;
+  }
+
+  .row,
+  .leds {
+    --label: 2.4rem;
+  }
+
+  .bar {
+    gap: 0.25rem;
+  }
+
+  .go,
+  .close {
+    width: 2.4rem;
+  }
+
+  .tempo button {
+    width: 1.7rem;
+  }
+
+  .bpm {
+    min-width: 2.2rem;
+  }
+
+  .pages button {
+    gap: 0.45rem;
+    padding: 0 0.4rem;
+    letter-spacing: 0;
+  }
+
+  .lights {
+    gap: 3px;
+  }
+}
+
+/* Tablets and phones on their side get all 16 steps, but a finger still
+   needs room: taller steps than with a mouse. */
+@media (pointer: coarse) and (min-width: 721px) {
+  .cell {
+    height: 32px;
+  }
+
+  .pads .cell {
+    height: 44px;
   }
 }

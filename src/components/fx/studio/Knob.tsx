@@ -26,8 +26,10 @@ const percent = (min: number, max: number) => (v: number) =>
   `${Math.round(((v - min) / (max - min)) * 100)}%`;
 
 /**
- * A synth knob: drag up or down (Shift for fine moves), arrow keys,
- * double click to reset. The label shows the value while you touch it.
+ * A synth knob: drag up or right to turn it up (Shift for fine moves), arrow
+ * keys, double click to reset. The label shows the value while you touch it.
+ * On touch screens an up-down swipe scrolls the page (touch-action: pan-y),
+ * so a finger turns the knob sideways.
  */
 export default function Knob({
   label,
@@ -41,7 +43,7 @@ export default function Knob({
   format,
 }: Props) {
   const [active, setActive] = useState(false);
-  const drag = useRef<{ y: number; value: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; value: number } | null>(null);
   const span = max - min;
   const fraction = (value - min) / span;
   const show = format ?? percent(min, max);
@@ -57,19 +59,27 @@ export default function Knob({
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.focus({ preventScroll: true });
-    drag.current = { y: e.clientY, value };
+    drag.current = { x: e.clientX, y: e.clientY, value };
     setActive(true);
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return;
     const pixels = e.shiftKey ? 600 : 160;
-    set(drag.current.value + ((drag.current.y - e.clientY) / pixels) * span);
+    const moved = e.clientX - drag.current.x + drag.current.y - e.clientY;
+    set(drag.current.value + (moved / pixels) * span);
   };
 
   const end = () => {
     drag.current = null;
     setActive(false);
+  };
+
+  // The browser took the touch to scroll: undo the few pixels it moved first.
+  const cancel = () => {
+    if (drag.current && drag.current.value !== value)
+      onChange(drag.current.value);
+    end();
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -110,7 +120,7 @@ export default function Knob({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={end}
-        onPointerCancel={end}
+        onPointerCancel={cancel}
         onKeyDown={onKeyDown}
         onDoubleClick={() => onChange(defaultValue)}
       >

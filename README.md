@@ -19,6 +19,8 @@ El botón de la portada (o escribir `acid` en cualquier parte) abre un estudio a
 
 - **Compartir** copia un enlace `/#acid=…` con el patrón entero; quien lo abre ve el estudio con ese loop.
 - El navegador recuerda el último patrón. Al cerrar el estudio la música sigue, con un mini reproductor abajo a la derecha.
+- En el móvil en vertical (menos de 600 px) se ven 8 pasos a la vez. Debajo del transporte hay dos mitades, 1–8 y 9–16, cada una con sus 8 luces: la luz que corre por las 16 es el cabezal, así que siempre se ve por dónde va el loop. Se cambia de mitad tocándola o deslizando el dedo a los lados sobre los pasos; no cambia sola, porque a 140 BPM cada mitad dura menos de un segundo. Las ruedas van plegadas tras «Gira las ruedas», para que el scroll no las mueva, y con el dedo se giran deslizando a los lados.
+- En móviles en horizontal, tablets y escritorio se ven los 16 pasos; con el dedo, más altos que con ratón.
 - Tone.js y el estudio solo se descargan al pulsar el botón.
 - El código está en `src/components/fx/studio/`: `pattern.ts` (datos, presets y formato del enlace), `rig.ts` (el sonido), `store.ts` (estado) y `Studio.tsx` (la interfaz).
 
