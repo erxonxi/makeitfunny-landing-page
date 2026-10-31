@@ -5,6 +5,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type FocusEvent,
+  type ReactNode,
   useEffect,
   useId,
   useRef,
@@ -118,8 +119,9 @@ export default function Studio() {
       ref={dialogRef}
       className={s.studio}
       aria-labelledby="studio-title"
-      onClose={() => {
-        if (studioStore.get().open) closeStudio();
+      onClose={(e) => {
+        // A close the effect undid at once (React's dev double run) is stale.
+        if (!e.currentTarget.open && studioStore.get().open) closeStudio();
       }}
     >
       <div ref={innerRef} className={`${s.inner} ${page ? s.p1 : s.p0}`}>
@@ -427,7 +429,9 @@ function Acid303() {
         />
       </div>
 
-      <AcidKnobs />
+      <Sound>
+        <AcidKnobs />
+      </Sound>
 
       <div className={s.roll}>
         <Grid label="Secuencia de la 303" rows={rows} />
@@ -478,13 +482,41 @@ function Drums909() {
         />
       </div>
 
-      <DrumKnobs />
+      <Sound>
+        <DrumKnobs />
+      </Sound>
 
       <div className={s.pads}>
         <Grid label="Secuencia de la 909" rows={rows} />
         <Leds />
       </div>
     </section>
+  );
+}
+
+/**
+ * Phones fold the knobs away behind a button, so the steps come first and a
+ * scroll can't land on a knob by accident. Bigger screens always show them.
+ */
+function Sound({ children }: { children: ReactNode }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className={s.soundToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Recoger las ruedas" : "Gira las ruedas"}
+        <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      <div id={id} className={s.sound} data-open={open || undefined}>
+        {children}
+      </div>
+    </>
   );
 }
 
