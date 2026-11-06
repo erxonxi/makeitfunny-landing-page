@@ -22,7 +22,13 @@ yarn build
 
 ## Contrato con el CMS
 
-El CMS (makeitfunny-cms, Strapi) va primero: lo que está en el CMS manda. Si un campo llega vacío, la web usa el texto de `src/lib/content/defaults.ts`. Sin `NEXT_PUBLIC_CMS_API_URL` la web arranca solo con los defaults.
+El CMS (makeitfunny-cms, Strapi) va primero: lo que está en el CMS manda. El mapeo está en `src/lib/content/load.ts`:
+
+- Perfil: si un campo de texto, imagen, galería o rider llega vacío, la web usa el valor de `src/lib/content/defaults.ts`. Si el Perfil no existe (404) o el token no puede leerlo (403), usa todos los defaults.
+- Bio del press kit: `presskit_*` vacío usa primero la bio de la web del CMS (`bio_*`) y solo después `defaults.ts`.
+- Tracks, sets, eventos y pre-saves no tienen defaults: con el CMS configurado, una lista vacía se muestra vacía y los elementos sin los campos obligatorios (por ejemplo, título) se descartan.
+- Si el CMS falla, la web sirve los últimos datos buenos; sin ellos (por ejemplo, durante el build) falla en vez de usar defaults.
+- Sin `NEXT_PUBLIC_CMS_API_URL` la web arranca solo con los defaults y los tracks y sets de ejemplo de `defaults.ts`, sin eventos ni pre-saves.
 
 ## Variables de entorno
 
