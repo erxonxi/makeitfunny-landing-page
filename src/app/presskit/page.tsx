@@ -63,6 +63,9 @@ const SHORT_LABELS: Record<string, string> = { "YouTube Music": "YT Music" };
 /** Two dates fit on the sheet next to the track record. */
 const PRESSKIT_GIGS = 2;
 
+/** Spotify, YouTube Music and Apple Music fit under each release. */
+const PRESSKIT_LINKS = 3;
+
 function ReleaseRow({ release }: { release: Release }) {
   return (
     <div className={s.rel}>
@@ -85,7 +88,7 @@ function ReleaseRow({ release }: { release: Release }) {
       <div>
         <small>{release.type === "track" ? release.subtitle : "DJ set"}</small>
         <h3>{release.fullTitle}</h3>
-        {release.links.slice(0, 2).map((link) => (
+        {release.links.slice(0, PRESSKIT_LINKS).map((link) => (
           <a key={link.href} className={s.lk} href={link.href}>
             <b>{SHORT_LABELS[link.label] ?? link.label}</b>
             {prettyUrl(link.href)}
