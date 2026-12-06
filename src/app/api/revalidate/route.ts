@@ -18,7 +18,9 @@ function authorized(request: Request): boolean {
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) return false;
   const header = request.headers.get("authorization") ?? "";
-  const given = Buffer.from(header.replace(/^Bearer\s+/i, ""));
+  const match = /^Bearer\s+(.+)$/i.exec(header);
+  if (!match) return false;
+  const given = Buffer.from(match[1]);
   const expected = Buffer.from(secret);
   return given.length === expected.length && timingSafeEqual(given, expected);
 }

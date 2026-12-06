@@ -1,91 +1,80 @@
-# makeitfunny.es
+# Make It Funny
 
-Web de **Make It Funny** (DJ y producción · Tekno / AcidCore · Barcelona).
-Next.js 15 (App Router) + contenido desde el CMS en Strapi ([makeitfunny-cms](https://github.com/erxonxi/makeitfunny-cms)).
+I DJ and produce tekno and acidcore in Barcelona as Make It Funny. This is my artist site. You can listen to a set, find the technical rider for a booking, or turn the front page into a playable acid studio. [Visit makeitfunny.es](https://makeitfunny.es)
 
-## Páginas
+![Make It Funny home page with the orange smiley and the entrance to the acid studio](docs/preview-home.png)
 
-| Ruta        | Qué es                                                                                          |
-| ----------- | ----------------------------------------------------------------------------------------------- |
-| `/`         | La web: smiley en WebGL, estudio acid (Tone.js), música, bio, fotos, fechas, press kit, booking |
-| `/presskit` | Press kit (EPK) en A4, listo para imprimir o guardar como PDF                                   |
-| `/links`    | Link in bio para Instagram                                                                      |
+| Route       | What you'll find                                                           |
+| ----------- | -------------------------------------------------------------------------- |
+| `/`         | A WebGL smiley, the studio, music, bio, photos, dates and booking details. |
+| `/presskit` | An A4 electronic press kit for promoters, ready to print or save as a PDF. |
+| `/links`    | A compact link-in-bio page for Instagram.                                  |
 
-Las URLs antiguas (`/music`, `/bio`, `/events`, `/contact`) redirigen a su sección de la home.
+The old `/music`, `/bio`, `/events` and `/contact` URLs redirect to their sections on the home page.
 
-## Easter egg: «Dale al acid»
+## Play the 303 and 909
 
-El botón de la portada (o escribir `acid` en cualquier parte) abre un estudio a pantalla completa con una **303** y una **909** sintetizadas con Tone.js, sin samples. Arranca un loop de 16 pasos que cualquiera puede editar: notas, acentos y slides en la 303; bombo, caja, palmas, charles y ride en la 909; ruedas de filtro, resonancia, drive, delay, tempo y shuffle.
+Press **Dale al acid** on the home page, or type `acid`. A 16-step sequencer opens with a 303 bassline and a 909 drum machine. Tone.js synthesizes every sound without samples. Change a note, add a slide or mute the kick, then turn the filter while the loop plays.
 
-- **Compartir** copia un enlace `/#acid=…` con el patrón entero; quien lo abre ve el estudio con ese loop.
-- El navegador recuerda el último patrón. Al cerrar el estudio la música sigue, con un mini reproductor abajo a la derecha.
-- En el móvil en vertical (menos de 600 px) se ven 8 pasos a la vez. Debajo del transporte hay dos mitades, 1–8 y 9–16, cada una con sus 8 luces: la luz que corre por las 16 es el cabezal, así que siempre se ve por dónde va el loop. Se cambia de mitad tocándola o deslizando el dedo a los lados sobre los pasos; no cambia sola, porque a 140 BPM cada mitad dura menos de un segundo. Las ruedas van plegadas tras «Gira las ruedas», para que el scroll no las mueva, y con el dedo se giran deslizando a los lados.
-- En móviles en horizontal, tablets y escritorio se ven los 16 pasos; con el dedo, más altos que con ratón.
-- Tone.js y el estudio solo se descargan al pulsar el botón.
-- El código está en `src/components/fx/studio/`: `pattern.ts` (datos, presets y formato del enlace), `rig.ts` (el sonido), `store.ts` (estado) y `Studio.tsx` (la interfaz).
+![The open acid studio with its 303 bassline, 909 drum sequencer and performance controls](docs/preview-studio.png)
 
-## Desarrollo
+**Compartir** copies a `/#acid=…` link that opens the studio with your pattern. The browser remembers your last loop, and a mini player takes over when you close the studio. On narrow phones the sequencer shows eight steps at a time. Tap or swipe to switch halves and expand the knobs to adjust them by dragging sideways.
 
-Requiere Node 22.
+The studio loads on demand. Its pattern format, synths and controls live in [the studio directory](src/components/fx/studio/). The home page smiley is drawn by a [WebGL shader](src/components/fx/shader.ts).
 
-```bash
-cp .env.example .env.local   # y rellena los valores
-yarn install
+## Run locally
+
+Use Node.js 22 and Yarn Classic. The site runs with bundled artist content, example tracks and sets, and empty event and pre-save lists. A local checkout needs no credentials.
+
+```sh
+yarn install --frozen-lockfile
 yarn dev
 ```
 
-Sin `NEXT_PUBLIC_CMS_API_URL` la web arranca con contenido de ejemplo, útil para tocar el diseño sin CMS.
+Open [localhost:3000](http://localhost:3000). Run `yarn lint` to check the code or `yarn build && yarn start` for a production preview. `yarn format` formats the project with Prettier.
 
-Otros comandos: `yarn build`, `yarn lint`, `yarn format`.
+## Connect a Strapi CMS
 
-## Contenido y CMS
+Next.js 15 statically renders the pages with the App Router, React 19 and TypeScript. A Strapi Profile supplies artist copy, social links, photos, the press kit and the rider. Tracks, sets, events and pre-saves are separate collections. Copy supports `**bold**`, `*italic*` and blank lines between paragraphs.
 
-Todo el texto editable vive en Strapi:
+Missing profile fields fall back to bundled values. The press kit tries its own bio first, then the CMS artist bio, then the bundled press bio. Rider entries need both a Spanish label and body. English is optional, and the bundled rider appears when no valid entries remain. Empty collections stay empty. See [the content loader](src/lib/content/load.ts) and [bundled defaults](src/lib/content/defaults.ts).
 
-- **Profile** (single type): tagline, lema, bio ES/EN, trayectoria, email de booking, redes, fotos (retrato, galería, portada del press kit), PDF del press kit y rider. Si un campo está vacío se usa el texto por defecto de `src/lib/content/defaults.ts`.
-- La bio del press kit (`presskit_bio_*`) es opcional: si está vacía, el press kit usa la bio de la web del CMS, y si esa también lo está, el texto por defecto del press kit.
-- **Tracks**, **Sets**, **Events** y **Pre-save tracks**: las colecciones de siempre.
+Pages refresh on a five-minute interval or when the webhook runs. Each CMS request has a ten-second timeout. If a refresh fails, the server serves its last successful data. A build with a configured, unreachable CMS and no previous data fails.
 
-Los textos admiten `**negrita**`, `*cursiva*` y una línea en blanco para separar párrafos.
+### Environment
 
-La carga y el mapeo están en `src/lib/content/load.ts`. Las páginas se generan estáticas y se refrescan:
+For a CMS-backed checkout, set the relevant values in `.env.local`. Leave the CMS URL unset to use the local defaults. See [.env.example](.env.example).
 
-1. **Al momento**, cuando Strapi llama al webhook `POST /api/revalidate` (ver abajo).
-2. **Cada 5 minutos** como red de seguridad.
+| Variable                           | When              | Purpose                                                    |
+| ---------------------------------- | ----------------- | ---------------------------------------------------------- |
+| `NEXT_PUBLIC_CMS_API_URL`          | Build             | Strapi base URL, without `/api`.                           |
+| `CMS_API_TOKEN`                    | Build and runtime | Read-only Strapi API token for fetching content.           |
+| `REVALIDATE_SECRET`                | Runtime           | Shared secret for the Strapi webhook.                      |
+| `NEXT_PUBLIC_ANALYTICS_URL`        | Build, optional   | Full URL of the analytics script.                          |
+| `NEXT_PUBLIC_ANALYTICS_WEBSITE_ID` | Build, optional   | Site identifier passed to the script as `data-website-id`. |
 
-Si el CMS falla, nunca se publica una web vacía ni un error:
+Production pages load analytics after the page loads, and only when both public analytics values are set at build time.
 
-- El webhook lee el CMS antes de refrescar nada. Si no responde, contesta `503` y la web se queda como estaba.
-- Si el CMS cae justo después de un refresco, las páginas se generan con los últimos datos buenos que tiene el servidor.
-- Cada petición al CMS espera como mucho 10 segundos.
+### Refresh from a webhook
 
-## Variables de entorno
+In Strapi, open **Settings → Webhooks** and add a webhook for Entry and Media events. Point it at `https://<your-site>/api/revalidate` and set its `Authorization` header to `Bearer <REVALIDATE_SECRET>`.
 
-| Variable                  | Cuándo                | Para qué                                               |
-| ------------------------- | --------------------- | ------------------------------------------------------ |
-| `NEXT_PUBLIC_CMS_API_URL` | build                 | URL de Strapi, sin `/api`                              |
-| `CMS_API_TOKEN`           | build **y** ejecución | Token de API de Strapi (basta con uno de solo lectura) |
-| `REVALIDATE_SECRET`       | ejecución             | Secreto compartido con el webhook de Strapi            |
-
-## Webhook de Strapi
-
-En Strapi → _Settings → Webhooks → Create new webhook_:
-
-- **URL**: `https://makeitfunny.es/api/revalidate`
-- **Headers**: `Authorization` = `Bearer <REVALIDATE_SECRET>`
-- **Events**: todos los de _Entry_ y _Media_
-
-Responde `200` si ha refrescado, `401` si el secreto no coincide y `503` si el CMS no responde (no se toca nada). Para probarlo a mano:
-
-```bash
-curl -X POST https://makeitfunny.es/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
+```sh
+curl -X POST http://localhost:3000/api/revalidate \
+  -H "Authorization: Bearer ${REVALIDATE_SECRET}"
 ```
 
-## Docker
+A successful refresh returns `200`. The endpoint returns `401` for invalid credentials, `501` when the shared secret is unset and `503` if the CMS read fails. It reads the CMS before invalidating cached pages.
 
-```bash
+### Docker
+
+For a CMS-backed image, export the CMS URL and token in your shell. BuildKit mounts the token as a build secret. Pass the token again at runtime so the server can refresh content, along with the shared webhook secret. Export both optional analytics variables before building to enable tracking.
+
+```sh
 docker build \
-  --build-arg NEXT_PUBLIC_CMS_API_URL=https://cms.makeitfunny.es \
+  --build-arg NEXT_PUBLIC_CMS_API_URL \
+  --build-arg NEXT_PUBLIC_ANALYTICS_URL \
+  --build-arg NEXT_PUBLIC_ANALYTICS_WEBSITE_ID \
   --secret id=cms_api_token,env=CMS_API_TOKEN \
   -t makeitfunny-web .
 
@@ -94,9 +83,10 @@ docker run -p 3000:3000 \
   makeitfunny-web
 ```
 
-El token entra en el build como _secret_ de BuildKit (no queda en la imagen) y se vuelve a pasar en ejecución.
+## Generate the press kit PDF
 
-## Press kit en PDF
+Open `/presskit` in Chrome and choose **Print → Save as PDF**. Select **A4**, set margins to **None** and enable **Background graphics**. Upload the PDF to the Strapi Profile. The site's **No pulses esto** button downloads that file, falling back to [the bundled press kit](public/presskit-make-it-funny.pdf).
 
-El botón "No pulses esto" descarga el PDF subido en el Profile del CMS o, si no hay, `public/presskit-make-it-funny.pdf`.
-Para generar uno actualizado: abre `/presskit` en Chrome → _Imprimir / guardar PDF_ (A4, márgenes: ninguno, con gráficos de fondo) y súbelo al Profile.
+## License
+
+The source code uses the MIT License. All rights are reserved for the Make It Funny brand, personal texts, press kit and photographs. [License and asset scope](LICENSE)
