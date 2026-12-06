@@ -8,14 +8,8 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-# Install dependencies based on the preferred package manager
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* .npmrc* ./
-RUN \
-  if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
-  elif [ -f package-lock.json ]; then npm ci; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i --frozen-lockfile; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
+COPY package.json yarn.lock .npmrc* ./
+RUN yarn install --frozen-lockfile
 
 
 # Rebuild the source code only when needed
@@ -32,14 +26,14 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # passed as a BuildKit secret: --secret id=cms_api_token,env=CMS_API_TOKEN
 ARG NEXT_PUBLIC_CMS_API_URL=https://cms.makeitfunny.es
 ENV NEXT_PUBLIC_CMS_API_URL=${NEXT_PUBLIC_CMS_API_URL}
+ARG NEXT_PUBLIC_ANALYTICS_URL=""
+ARG NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=""
+ENV NEXT_PUBLIC_ANALYTICS_URL=${NEXT_PUBLIC_ANALYTICS_URL}
+ENV NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
 
 RUN --mount=type=secret,id=cms_api_token,required=true \
   export CMS_API_TOKEN="$(cat /run/secrets/cms_api_token)"; \
-  if [ -f yarn.lock ]; then yarn run build; \
-  elif [ -f package-lock.json ]; then npm run build; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
+  yarn build
 
 # Production image, copy all the files and run next
 FROM base AS runner
