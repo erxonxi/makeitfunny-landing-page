@@ -4,8 +4,8 @@
 - Architecture: plain
 - Verify: `yarn lint` · CI: `yarn lint && yarn build` (lo que ejecuta `.github/workflows/ci.yml` tras `yarn install --frozen-lockfile`)
 - Run: `yarn dev` · ready when `http://localhost:3000/` responde 200 con la home (sin credenciales: usa `src/lib/content/defaults.ts`)
-- Observe: sin backend ni APM en el repo; logs del proceso Next.js en stdout (los fallos del webhook salen como `[revalidate]`). Una petición: `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/` con `yarn dev` en marcha.
-- Decisions: owners textos, diseño, animaciones, estructura, datos y seguridad → Rubén (`docs/product-limits.md`) · ask in: el hilo que te dio el encargo · may publish: PR, solo a petición de Rubén
+- Observe: producción en Dokploy, app «Landing Page» (`make-it-funny-landing-page-oqsucj`), logs del contenedor; Loki (datasource `loki`) sin verificar. Local: los logs de `yarn dev` en stdout; una petición: `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/`.
+- Decisions: owners textos, diseño, animaciones, estructura, datos y seguridad → Rubén (`docs/product-limits.md`) · ask in: el informe a Desarrollo · may publish: branch, PR del encargo (sin fusionar sin el sí de Rubén)
 - PR Artifacts: github (gh pr-artifact)
 
 # Useful commands
@@ -29,8 +29,8 @@ No hay tests automáticos: la verificación es `yarn lint` y `yarn build`. Smoke
 
 ### plain
 
-- Functions over classes (`src/main`, `src/<thing>`); pass I/O, clock and DB handles as arguments.
-- Inline test literals; behavior tests over functions or commands; no layers, ports or builders unless earned.
+- Funciones antes que clases (`src/main`, `src/<thing>`); pasa E/S, reloj y manejadores de BD como argumentos.
+- Literales de test en línea; tests de comportamiento sobre funciones o comandos; sin capas, puertos ni builders salvo que se justifiquen.
 
 # Documentation
 
